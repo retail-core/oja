@@ -44,7 +44,7 @@ img { display: block; }
   border-radius: 999px;
 }
 .nav__logo { display: block; flex-shrink: 0; border-radius: 8px; }
-.nav__logo img { display: block; width: 32px; height: 32px; }
+.nav__logo img { display: block; width: 100%; height: 54px; }
 .nav__links {
   display: flex;
   align-items: center;
@@ -191,9 +191,9 @@ img { display: block; }
   text-align: center;
 }
 .footer__brand { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.footer__logo { display: flex; align-items: center; gap: 10px; border-radius: 12px; }
-.footer__logo img:first-child { width: 54px; height: 54px; }
-.footer__logo img:last-child { width: 56.232px; height: 37px; }
+.footer__logo { display: flex; align-items: center; gap: 100x; border-radius: 12px; }
+.footer__logo img:first-child { width: 100%; height: 54px; }
+/* .footer__logo img:last-child { width: 56.232px; height: 37px; } */
 .footer__tagline { margin: 0; }
 .footer__social { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .footer__social a {
