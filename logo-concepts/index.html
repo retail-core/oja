@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oja Logo Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0C231A; --primary:#004A3D; --lime:#E6FF55; --cream:#F4EDE4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:48px 24px; background:var(--cream); color:var(--bg); font-family:Inter, sans-serif; }
+  h1 { margin:0 0 8px; font-family:Urbanist, sans-serif; font-size:32px; }
+  .intro { margin:0 0 32px; color:rgba(0,0,0,.65); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; max-width:1200px; }
+  .card { background:#fff; border-radius:24px; padding:24px; display:flex; flex-direction:column; gap:20px; }
+  .card h2 { margin:0; font-family:Urbanist, sans-serif; font-size:22px; }
+  .card p { margin:0; font-size:14px; line-height:1.5; color:rgba(0,0,0,.65); }
+  .hero { display:flex; gap:16px; }
+  .hero svg { width:50%; height:auto; aspect-ratio:1; border-radius:22%; }
+  .lockups { display:flex; flex-direction:column; gap:10px; }
+  .lockup { display:flex; align-items:center; gap:12px; padding:16px 20px; border-radius:16px; font-family:Urbanist, sans-serif; font-weight:800; font-size:34px; letter-spacing:-1px; }
+  .lockup svg { width:44px; height:44px; border-radius:11px; }
+  .lockup--dark { background:var(--bg); color:#fff; }
+  .lockup--light { background:var(--cream); color:var(--bg); }
+  .sizes { display:flex; align-items:end; gap:14px; }
+  .sizes span { font-size:12px; color:rgba(0,0,0,.5); }
+  .sizes svg { display:block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- A: Market stall. Striped awning over an "O" -->
+    <symbol id="stall" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#0C231A"/>
+      <rect x="20" y="24" width="80" height="8" rx="4" fill="#E6FF55"/>
+      <path d="M24 32h18v16a9 9 0 0 1-18 0z" fill="#E6FF55"/>
+      <path d="M42 32h18v16a9 9 0 0 1-18 0z" fill="#F4EDE4"/>
+      <path d="M60 32h18v16a9 9 0 0 1-18 0z" fill="#E6FF55"/>
+      <path d="M78 32h18v16a9 9 0 0 1-18 0z" fill="#F4EDE4"/>
+      <circle cx="60" cy="82" r="15" fill="none" stroke="#E6FF55" stroke-width="9"/>
+    </symbol>
+    <!-- B: Shopping bag with a rising profit line -->
+    <symbol id="bag" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#0C231A"/>
+      <path d="M45 44v-6a15 15 0 0 1 30 0v6" fill="none" stroke="#E6FF55" stroke-width="7" stroke-linecap="round"/>
+      <rect x="28" y="44" width="64" height="54" rx="12" fill="#E6FF55"/>
+      <path d="M41 84l13-13 9 7 16-16" fill="none" stroke="#0C231A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M68 61h12v12" fill="none" stroke="#0C231A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <!-- C: Coin "O" with a tick. Money, in your control -->
+    <symbol id="coin" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#004A3D"/>
+      <circle cx="60" cy="60" r="32" fill="none" stroke="#E6FF55" stroke-width="12"/>
+      <path d="M46 61l10 10 19-21" fill="none" stroke="#F4EDE4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h1>Oja logo concepts</h1>
+<p class="intro">Three directions in the site's colours. Each is shown as an app icon, next to the wordmark, and at nav (32px) and browser-tab (16px) sizes.</p>
+
+<div class="grid">
+  <article class="card">
+    <h2>A. Market stall</h2>
+    <p>"Ọjà" means market. A striped stall awning sits over an "O", so the name and the idea of a shop are in one mark.</p>
+    <div class="hero"><svg><use href="#stall"/></svg></div>
+    <div class="lockups">
+      <div class="lockup lockup--dark"><svg><use href="#stall"/></svg>oja</div>
+      <div class="lockup lockup--light"><svg><use href="#stall"/></svg>oja</div>
+    </div>
+    <div class="sizes"><svg width="32" height="32" style="border-radius:8px"><use href="#stall"/></svg><svg width="16" height="16" style="border-radius:4px"><use href="#stall"/></svg><span>32px · 16px</span></div>
+  </article>
+
+  <article class="card">
+    <h2>B. Bag with growth</h2>
+    <p>A shopping bag for sales and stock, with a rising line inside for profit. Reads as "selling, and doing better".</p>
+    <div class="hero"><svg><use href="#bag"/></svg></div>
+    <div class="lockups">
+      <div class="lockup lockup--dark"><svg><use href="#bag"/></svg>oja</div>
+      <div class="lockup lockup--light"><svg><use href="#bag"/></svg>oja</div>
+    </div>
+    <div class="sizes"><svg width="32" height="32" style="border-radius:8px"><use href="#bag"/></svg><svg width="16" height="16" style="border-radius:4px"><use href="#bag"/></svg><span>32px · 16px</span></div>
+  </article>
+
+  <article class="card">
+    <h2>C. Coin with a tick</h2>
+    <p>The "O" becomes a coin with a tick inside: your money, checked and under control. The simplest of the three at small sizes.</p>
+    <div class="hero"><svg><use href="#coin"/></svg></div>
+    <div class="lockups">
+      <div class="lockup lockup--dark"><svg><use href="#coin"/></svg>oja</div>
+      <div class="lockup lockup--light"><svg><use href="#coin"/></svg>oja</div>
+    </div>
+    <div class="sizes"><svg width="32" height="32" style="border-radius:8px"><use href="#coin"/></svg><svg width="16" height="16" style="border-radius:4px"><use href="#coin"/></svg><span>32px · 16px</span></div>
+  </article>
+</div>
+</body>
+</html>

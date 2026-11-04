@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oja</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Oja: Stock, Sales &amp; Profit</title>
   <meta name="description" content="Track stock, sales, expenses and debtors from your phone and know your real profit. Download Oja.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Urbanist:wght@500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
@@ -76,8 +76,11 @@
       backdrop-filter: blur(6px);
       border-radius: 999px;
     }
-    .nav__logo { display: block; flex-shrink: 0; border-radius: 8px; }
-    .nav__logo img { display: block; width: 100%; height: 42px; }
+    /* Full logo: mark + wordmark, with Figma's spacing at 28px tall */
+    .nav__logo { display: flex; align-items: center; gap: 6.43px; flex-shrink: 0; border-radius: 8px; }
+    .nav__logo img { display: block; height: 28px; }
+    .nav__logo img:first-child { width: 26.49px; }
+    .nav__logo img:last-child { width: 32.66px; }
     .nav__links {
       display: flex;
       align-items: center;
@@ -383,17 +386,17 @@
     .mockup.reveal .mockup__phone {
       opacity: 0;
       translate: 0 140px;
-      transition: translate 1000ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms ease-out;
+      transition: translate 1500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 1050ms ease-out;
     }
     .mockup.reveal .mockup__glass,
     .mockup.reveal .mockup__shot {
       opacity: 0;
       translate: 0 40px;
-      transition: translate 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease-out;
-      transition-delay: 650ms; /* starts as the phone settles */
+      transition: translate 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 675ms ease-out;
+      transition-delay: 975ms; /* starts as the phone settles */
     }
-    .mockup.reveal .mockup__card:nth-of-type(2) > * { transition-delay: 800ms; }
-    .mockup.reveal .mockup__card:nth-of-type(3) > * { transition-delay: 950ms; }
+    .mockup.reveal .mockup__card:nth-of-type(2) > * { transition-delay: 1200ms; }
+    .mockup.reveal .mockup__card:nth-of-type(3) > * { transition-delay: 1425ms; }
     .mockup.reveal.is-visible .mockup__phone,
     .mockup.reveal.is-visible .mockup__glass,
     .mockup.reveal.is-visible .mockup__shot { opacity: 1; translate: none; }
@@ -409,29 +412,150 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 240px;
+      gap: 340px; /* leaves about 40px between the lede and the top of the phone image */
       padding: 80px 0;
       background: var(--color-bg);
       border-radius: 48px;
     }
+    /* Figma's 712 × 523.77 frame, sitting on the card's bottom edge: a phone image with two
+       live cards on top. Built at full size in .sec-stage and scaled down on phones by the script (--s). */
     .security__art {
       position: absolute;
       left: 50%;
-      bottom: -84.77px;
+      bottom: 0;
       width: 712px;
       height: 523.77px;
       transform: translateX(-50%);
       overflow: hidden;
-      mix-blend-mode: luminosity;
       pointer-events: none;
     }
-    .security__art img {
+    .sec-stage {
       position: absolute;
-      inset: -10.06%;
-      width: 120.12%;
-      height: 120.12%;
+      top: 0;
+      left: 0;
+      width: 712px;
+      height: 523.77px;
+      transform: scale(var(--s, 1));
+      transform-origin: 0 0;
+      font-family: var(--font-body);
+      color: var(--color-white);
+    }
+    /* Phone fades out towards the bottom, as Figma's black-to-transparent mask does */
+    .sec-stage__phone {
+      position: absolute;
+      top: 0;
+      left: 95.7px;
+      width: 519.98px;
+      height: 523.77px;
       max-width: none;
-      object-fit: contain;
+      -webkit-mask-image: linear-gradient(#000, transparent);
+      mask-image: linear-gradient(#000, transparent);
+    }
+    /* Frosted glass shared by both cards */
+    .sec-glass {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.61);
+      -webkit-backdrop-filter: blur(4.15px);
+      backdrop-filter: blur(4.15px);
+    }
+    .sec-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sec-icon img { display: block; }
+
+    /* Left card: "Chidi recorded a sale" */
+    .sale-toast {
+      left: 33px;
+      top: 142px;
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      padding: 12px 20px 12px 12px;
+      border-radius: 14px;
+    }
+    .sale-toast .sec-icon {
+      width: 45px;
+      background: #1a8554;
+      border-radius: 10px;
+    }
+    .sale-toast .sec-icon img { width: 18px; height: 18px; }
+    .sale-toast__text { display: flex; flex-direction: column; gap: 4px; color: var(--color-black); white-space: nowrap; }
+    .sale-toast__label { margin: 0; font-size: 14px; line-height: 1.2; }
+    .sale-toast__amount { margin: 0; font-weight: 600; font-size: 20px; line-height: 1.2; }
+
+    /* Right card: store switcher. The active highlight is its own layer so it can slide between rows. */
+    .store-list {
+      left: 488px;
+      top: 289px;
+      width: 206px;
+      margin: 0;
+      padding: 4px;
+      border-radius: 12px;
+      list-style: none;
+    }
+    .store-list__highlight {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 198px;
+      height: 48px;
+      background: #1a8554;
+      border-radius: 12px;
+      transform: translateY(calc(var(--row, 0) * 48px));
+      transition: transform 570ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .store-list__row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 48px;
+      padding: 12px;
+      color: var(--color-black);
+      transition: color 450ms ease;
+    }
+    /* Active store: white text and icon on the green highlight */
+    .store-list__row.is-active { color: var(--color-white); }
+    .store-list__name { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.2; white-space: nowrap; }
+    .store-list .sec-icon {
+      width: 24px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+    }
+    /* Store icon is painted in the row's text colour, so it turns white with the text when active */
+    .store-list__icon {
+      width: 12px;
+      height: 12px;
+      background: currentColor;
+      -webkit-mask: url("assets/icon-store.svg") center / contain no-repeat;
+      mask: url("assets/icon-store.svg") center / contain no-repeat;
+    }
+    .store-list__check { width: 12px; height: 12px; }
+    .store-list__check { display: block; }
+
+    /* Scroll animation. The hidden starting state is only applied by the script (.is-armed),
+       so without JS everything shows in its final state. */
+    .sec-stage.is-armed .sale-toast {
+      opacity: 0;
+      translate: -48px 0;
+      transition: translate 1050ms cubic-bezier(0.22, 1, 0.36, 1), opacity 750ms ease-out;
+    }
+    .sec-stage.is-armed .store-list {
+      opacity: 0;
+      translate: 0 24px;
+      transition: translate 900ms cubic-bezier(0.22, 1, 0.36, 1) 400ms, opacity 675ms ease-out 400ms;
+    }
+    .sec-stage.is-armed .store-list__check { opacity: 0; scale: 0; }
+    .sec-stage.is-armed.is-playing .sale-toast,
+    .sec-stage.is-armed.is-playing .store-list { opacity: 1; translate: none; }
+    .sec-stage.is-armed .store-list__check.is-popped { animation: check-pop 630ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes check-pop {
+      0% { opacity: 0; scale: 0; }
+      60% { opacity: 1; scale: 1.35; }
+      100% { opacity: 1; scale: 1; }
     }
     .security__header {
       position: relative;
@@ -864,9 +988,9 @@
       background: var(--color-black-05);
       border-radius: 10px;
     }
-    /* Chevron matches the answer: 100ms ease-in back to closed... */
-    .faq__icon img { width: 16px; height: 16px; transition: transform 0.1s cubic-bezier(0.4, 0, 1, 1); }
-    /* ...and 100ms ease-out when opening */
+    /* Chevron matches the answer: 150ms ease-in back to closed... */
+    .faq__icon img { width: 16px; height: 16px; transition: transform 0.15s cubic-bezier(0.4, 0, 1, 1); }
+    /* ...and 150ms ease-out when opening */
     .faq__item[open]:not(.is-closing) .faq__icon img { transform: rotate(180deg); transition-timing-function: cubic-bezier(0, 0, 0.2, 1); }
     .faq__item[open] .faq__question { align-items: flex-start; }
     /* While open, let the 32px chevron box hang below the question (32 - 19.2px line) so the
@@ -1002,11 +1126,11 @@
     .footer__logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11.03px; /* Figma's icon-to-wordmark spacing at 48px tall */
       border-radius: 12px;
     }
-    .footer__logo img:first-child { width: 100%; height: 54px; }
-    /* .footer__logo img:last-child { width: 56.232px; height: 37px; } */
+    .footer__logo img:first-child { width: 45.41px; height: 48px; }
+    .footer__logo img:last-child { width: 55.99px; height: 48px; }
     .footer__tagline { margin: 0; }
     .footer__social {
       display: flex;
@@ -1073,9 +1197,9 @@
     }
     .whatsapp-fab:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); }
     .whatsapp-fab:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
-    .whatsapp-fab svg { position: relative; width: 30px; height: 30px; animation: whatsapp-wiggle 3s ease-in-out infinite; }
+    .whatsapp-fab svg { position: relative; width: 30px; height: 30px; animation: whatsapp-wiggle 4.5s ease-in-out infinite; }
 
-    /* Always-on attention cues: two rings ripple out from the button, and the icon gives a short shake every 3s */
+    /* Always-on attention cues: two rings ripple out from the button, and the icon gives a short shake every 4.5s */
     .whatsapp-fab::before,
     .whatsapp-fab::after {
       content: "";
@@ -1084,9 +1208,9 @@
       border-radius: 50%;
       background: #25d366;
       z-index: -1;
-      animation: whatsapp-ripple 2s ease-out infinite;
+      animation: whatsapp-ripple 3s ease-out infinite;
     }
-    .whatsapp-fab::after { animation-delay: 1s; }
+    .whatsapp-fab::after { animation-delay: 1.5s; }
     @keyframes whatsapp-ripple {
       0% { transform: scale(1); opacity: 0.6; }
       100% { transform: scale(1.8); opacity: 0; }
@@ -1188,8 +1312,8 @@
       .security__badge { white-space: normal; }
       .security__title { font-size: 32px; }
       .security__title span { display: inline; }
-      .security__art { width: 397px; height: 292px; bottom: 0; }
-      .security__art img { inset: auto; left: -22.25%; top: -14.34%; width: 144.5%; height: 144.53%; }
+      /* Card width less 16px each side, so the floating cards aren't clipped and don't touch the edges */
+      .security__art { width: calc(100% - 32px); height: auto; aspect-ratio: 712 / 523.77; }
       .security__note { width: 100%; max-width: none; gap: 8px; padding: 24px 12px; }
       .security__note-icon { width: 22px; height: 22px; }
       .security__note-title { padding-top: 0.8px; font-size: 15.9px; }
@@ -1199,7 +1323,7 @@
 <body>
   <nav class="nav" aria-label="Main">
     <div class="nav__bar">
-      <a class="nav__logo" href="#top"><img src="assets/logo-icon.png" width="64" height="54" alt="Oja home"></a>
+      <a class="nav__logo" href="#top"><img src="assets/logo-icon.svg" width="26" height="28" alt="Oja home"><img src="assets/wordmark-oja.svg" width="33" height="28" alt=""></a>
       <ul class="nav__links">
         <li><a class="nav__link" href="#features">Features</a></li>
         <li><a class="nav__link" href="#how-it-works">How it works</a></li>
@@ -1336,7 +1460,29 @@
   <section class="security" aria-labelledby="security-title" data-nav-theme="light">
     <div class="security__card" data-nav-theme="dark">
       <div class="security__art" aria-hidden="true">
-        <img src="assets/security-storefront.png" alt="">
+        <div class="sec-stage">
+          <img class="sec-stage__phone" src="assets/security-phone.png" width="520" height="524" alt="">
+          <div class="sec-glass sale-toast">
+            <span class="sec-icon"><img src="assets/icon-bell-solid.svg" alt=""></span>
+            <div class="sale-toast__text">
+              <p class="sale-toast__label">Chidi recorded a sale</p>
+              <p class="sale-toast__amount">₦12,500</p>
+            </div>
+          </div>
+          <ul class="sec-glass store-list">
+            <li class="store-list__highlight"></li>
+            <li class="store-list__row is-active">
+              <span class="store-list__name"><span class="sec-icon"><span class="store-list__icon"></span></span>Grace Mart, Ugbowo</span>
+              <img class="store-list__check" src="assets/icon-check-circle.svg" alt="">
+            </li>
+            <li class="store-list__row">
+              <span class="store-list__name"><span class="sec-icon"><span class="store-list__icon"></span></span>Grace Mart, GRA</span>
+            </li>
+            <li class="store-list__row">
+              <span class="store-list__name"><span class="sec-icon"><span class="store-list__icon"></span></span>Grace Mart, Uselu</span>
+            </li>
+          </ul>
+        </div>
       </div>
       <header class="security__header">
         <p class="security__badge">Built for better business management</p>
@@ -1514,15 +1660,15 @@
   <footer class="footer" data-nav-theme="dark">
     <div class="footer__brand">
       <a class="footer__logo" href="#top" aria-label="Oja, back to top">
-        <img src="assets/logo-icon.png" width="54" height="54" alt="">
-        <!-- <img src="assets/wordmark-oja.svg" width="56" height="37" alt=""> -->
+        <img src="assets/logo-icon.svg" width="45" height="48" alt="">
+        <img src="assets/wordmark-oja.svg" width="56" height="48" alt="">
       </a>
       <p class="footer__tagline">Run, track, and grow your business — all in one place</p>
     </div>
     <ul class="footer__social">
       <li><a href="https://x.com/getOja_ng" target="_blank" rel="noopener noreferrer" aria-label="Oja on X"><img src="assets/icon-x.svg" alt=""></a></li>
-      <li><a href="https://web.facebook.com/getOja.ng/" target="_blank" rel="noopener noreferrer" aria-label="Oja on Facebook"><img src="assets/icon-facebook.svg" alt=""></a></li>
       <li><a href="https://www.instagram.com/getoja.ng/" target="_blank" rel="noopener noreferrer" aria-label="Oja on Instagram"><img src="assets/icon-instagram.svg" alt=""></a></li>
+      <li><a href="https://web.facebook.com/getOja.ng/" target="_blank" rel="noopener noreferrer" aria-label="Oja on Facebook"><img src="assets/icon-facebook.svg" alt=""></a></li>
     </ul>
     <ul class="footer__links">
       <li><a href="privacy.html">Privacy Policy</a></li>
@@ -1604,10 +1750,50 @@
       });
     })();
 
+    // Security card: scale the 712px stage to fit on phones, then animate it once it scrolls into view.
+    // The sale card slides in from the left, the store list rises, its highlight steps through each
+    // store and settles back on the first, and the check pops in.
+    (function () {
+      var art = document.querySelector('.security__art');
+      var stage = art && art.querySelector('.sec-stage');
+      if (!stage) return;
+
+      function fit() { stage.style.setProperty('--s', art.clientWidth / 712); }
+      fit();
+      window.addEventListener('resize', fit);
+
+      // Runs regardless of prefers-reduced-motion, like the hero strip and feature phones
+      if (!('IntersectionObserver' in window)) return;
+
+      var list = stage.querySelector('.store-list');
+      var highlight = list.querySelector('.store-list__highlight');
+      var rows = list.querySelectorAll('.store-list__row');
+      var check = list.querySelector('.store-list__check');
+      var STEP = 700;    // ms on each store
+      var START = 1500;  // first move, once the cards have landed
+
+      function select(i) {
+        highlight.style.setProperty('--row', i);
+        rows.forEach(function (row, j) { row.classList.toggle('is-active', j === i); });
+      }
+
+      stage.classList.add('is-armed');
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        stage.classList.add('is-playing');
+        [1, 2, 0].forEach(function (row, n) {
+          setTimeout(function () { select(row); }, START + n * STEP);
+        });
+        setTimeout(function () { check.classList.add('is-popped'); }, START + 3 * STEP);
+      }, { threshold: 0.5 });
+      observer.observe(art);
+    })();
+
     // FAQ: answers slide down from under the question when opened and back up when closed.
     // Only one stays open at a time (handled here so the closing one can animate too).
     (function () {
-      var DURATION = 100;
+      var DURATION = 150;
       var EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)'; // expanding
       var EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';  // collapsing
       var items = Array.prototype.slice.call(document.querySelectorAll('.faq__item'));
@@ -1666,7 +1852,7 @@
       // Runs regardless of prefers-reduced-motion, by request
       if (!track) return;
 
-      var SPEED = 60; // px per second
+      var SPEED = 40; // px per second
       var originals = Array.prototype.slice.call(track.children);
       var offset = 0;
       var last = null;

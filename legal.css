@@ -43,8 +43,11 @@ img { display: block; }
   backdrop-filter: blur(6px);
   border-radius: 999px;
 }
-.nav__logo { display: block; flex-shrink: 0; border-radius: 8px; }
-.nav__logo img { display: block; width: 100%; height: 54px; }
+/* Full logo: mark + wordmark, with Figma's spacing at 28px tall */
+.nav__logo { display: flex; align-items: center; gap: 6.43px; flex-shrink: 0; border-radius: 8px; }
+.nav__logo img { display: block; height: 28px; }
+.nav__logo img:first-child { width: 26.49px; }
+.nav__logo img:last-child { width: 32.66px; }
 .nav__links {
   display: flex;
   align-items: center;
@@ -191,9 +194,9 @@ img { display: block; }
   text-align: center;
 }
 .footer__brand { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.footer__logo { display: flex; align-items: center; gap: 100x; border-radius: 12px; }
-.footer__logo img:first-child { width: 100%; height: 54px; }
-/* .footer__logo img:last-child { width: 56.232px; height: 37px; } */
+.footer__logo { display: flex; align-items: center; gap: 11.03px; border-radius: 12px; }
+.footer__logo img:first-child { width: 45.41px; height: 48px; }
+.footer__logo img:last-child { width: 55.99px; height: 48px; }
 .footer__tagline { margin: 0; }
 .footer__social { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .footer__social a {
@@ -239,8 +242,8 @@ img { display: block; }
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .whatsapp-fab:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); }
-.whatsapp-fab svg { position: relative; width: 30px; height: 30px; animation: whatsapp-wiggle 3s ease-in-out infinite; }
-/* Always-on attention cues: two rings ripple out from the button, and the icon gives a short shake every 3s */
+.whatsapp-fab svg { position: relative; width: 30px; height: 30px; animation: whatsapp-wiggle 4.5s ease-in-out infinite; }
+/* Always-on attention cues: two rings ripple out from the button, and the icon gives a short shake every 4.5s */
 .whatsapp-fab::before,
 .whatsapp-fab::after {
   content: "";
@@ -249,9 +252,9 @@ img { display: block; }
   border-radius: 50%;
   background: #25d366;
   z-index: -1;
-  animation: whatsapp-ripple 2s ease-out infinite;
+  animation: whatsapp-ripple 3s ease-out infinite;
 }
-.whatsapp-fab::after { animation-delay: 1s; }
+.whatsapp-fab::after { animation-delay: 1.5s; }
 @keyframes whatsapp-ripple {
   0% { transform: scale(1); opacity: 0.6; }
   100% { transform: scale(1.8); opacity: 0; }
