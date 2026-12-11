@@ -1,0 +1,134 @@
+---
+import StoreButtons from '../StoreButtons.astro';
+import HeroVisual from './HeroVisual.astro';
+import { site } from '../../data/site';
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker">The operating system for African retail</p>
+      <h1>
+        <span>Sell in seconds.</span>
+        <span>Know your profit to the naira.</span>
+      </h1>
+      <p class="hero-lede">
+        Ring up sales, print receipts, send invoices and track every item in stock, all from one
+        phone. Oja shows you what you actually made today, and keeps working when the network
+        doesn’t.
+      </p>
+
+      <StoreButtons />
+
+      <p class="hero-talk">
+        Rather talk first?{' '}
+        <a href={site.links.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click">
+          Chat with us on WhatsApp
+        </a>
+      </p>
+
+      <ul class="hero-facts">
+        <li><strong>4,500+</strong> products ready to sell</li>
+        <li><strong>Offline</strong> sales that sync later</li>
+        <li><strong>Android</strong> and <strong>iOS</strong></li>
+      </ul>
+    </div>
+
+    <HeroVisual />
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-7) var(--space-9);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .hero-copy {
+    max-width: 36rem;
+  }
+
+  .hero-kicker {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    font-variation-settings: 'opsz' 72;
+    letter-spacing: -0.028em;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .hero-lede {
+    max-width: 32rem;
+    margin-block: var(--space-5) var(--space-6);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .hero-talk {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .hero-talk a {
+    font-weight: 600;
+    color: var(--green);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-7);
+    padding: var(--space-5) 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .hero-facts strong {
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .hero-lede {
+      font-size: var(--text-md);
+    }
+
+    .hero-facts {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .hero {
+      padding-top: var(--space-5);
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+</style>

@@ -1,0 +1,597 @@
+---
+const cart = [
+  { name: 'Nivea Body Lotion 400ml', qty: 1, price: 6800 },
+  { name: 'African Black Soap 250g', qty: 2, price: 2500 },
+  { name: 'Vaseline Jelly 250ml', qty: 1, price: 3200 },
+];
+const profit = 4150;
+
+const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`;
+const plain = (n: number) => n.toLocaleString('en-NG');
+const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+const units = cart.reduce((sum, item) => sum + item.qty, 0);
+---
+
+<div
+  class="hv"
+  data-hero-visual
+  data-totals={JSON.stringify(cart.map((_, i) => cart.slice(0, i + 1).reduce((s, x) => s + x.qty * x.price, 0)))}
+  data-units={JSON.stringify(cart.map((_, i) => cart.slice(0, i + 1).reduce((s, x) => s + x.qty, 0)))}
+  role="img"
+  aria-label={`Oja point of sale recording a ${naira(total)} sale with ${naira(profit)} profit, and the printed receipt`}
+>
+  <div class="phone" aria-hidden="true">
+    <div class="screen">
+      <div class="status">
+        <span>10:24</span>
+        <span class="island"></span>
+        <span class="status-icons"><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="pos-head">
+        <p class="pos-title">New sale</p>
+        <p class="pos-store">Blair Cosmetics</p>
+      </div>
+
+      <div class="search">
+        <span>Search or scan a product</span>
+        <svg viewBox="0 0 20 20"><path d="M2 6V3h3M15 3h3v3M18 14v3h-3M5 17H2v-3M6 7v6M9 7v6M11.5 7v6M14 7v6" /></svg>
+      </div>
+
+      <div class="cart-head">
+        <span>Cart</span>
+        <span data-units-label>{units} items</span>
+      </div>
+
+      <p class="cart-empty">Scan or search to add items</p>
+
+      <ul class="cart">
+        {
+          cart.map((item) => (
+            <li class="row">
+              <span class="row-main">
+                <span class="row-name">{item.name}</span>
+                <span class="row-meta">
+                  {item.qty} × {naira(item.price)}
+                </span>
+              </span>
+              <span class="row-amount">{naira(item.qty * item.price)}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="checkout">
+        <div class="total">
+          <span>Total</span>
+          <span data-total>{naira(total)}</span>
+        </div>
+        <div class="charge">Charge <span data-total>{naira(total)}</span></div>
+      </div>
+
+      <div class="scrim"></div>
+      <div class="sheet">
+        <span class="tick">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </span>
+        <p class="sheet-title">Sale recorded</p>
+        <p class="sheet-sub">{naira(total)} paid in cash</p>
+        <div class="sheet-profit">
+          <span>Profit on this sale</span>
+          <strong>{naira(profit)}</strong>
+        </div>
+        <div class="sheet-actions">
+          <span class="sheet-btn sheet-btn-primary">Print receipt</span>
+          <span class="sheet-btn">Share</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="printer" aria-hidden="true">
+    <div class="printer-body">
+      <span class="led"></span>
+    </div>
+    <div class="feed">
+      <div class="paper">
+        <p class="r-center r-strong">BLAIR COSMETICS</p>
+        <p class="r-center">Lagos</p>
+        <p class="r-center">11 Dec 2026, 10:24</p>
+        <p class="r-center">Queue no. 018</p>
+        <hr />
+        {
+          cart.map((item) => (
+            <>
+              <p>{item.name}</p>
+              <p class="r-line">
+                <span>
+                  {item.qty} x {plain(item.price)}
+                </span>
+                <span>{plain(item.qty * item.price)}</span>
+              </p>
+            </>
+          ))
+        }
+        <hr />
+        <p class="r-line r-strong"><span>TOTAL</span><span>{naira(total)}</span></p>
+        <p class="r-line"><span>Cash</span><span>{naira(total)}</span></p>
+        <hr />
+        <p class="r-center">Thank you. Come again.</p>
+        <p class="r-center r-faint">Powered by Oja</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const el = document.currentScript.previousElementSibling;
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    el.dataset.anim = '';
+  })();
+</script>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-hero-visual]');
+
+  if (el && 'anim' in el.dataset) {
+    const totals: number[] = JSON.parse(el.dataset.totals!);
+    const units: number[] = JSON.parse(el.dataset.units!);
+    const rows = el.querySelectorAll<HTMLElement>('.row');
+    const totalEls = el.querySelectorAll<HTMLElement>('[data-total]');
+    const unitsLabel = el.querySelector<HTMLElement>('[data-units-label]')!;
+    const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`;
+
+    const setCart = (count: number) => {
+      const total = count ? totals[count - 1] : 0;
+      const qty = count ? units[count - 1] : 0;
+      totalEls.forEach((t) => (t.textContent = naira(total)));
+      unitsLabel.textContent = `${qty} ${qty === 1 ? 'item' : 'items'}`;
+      el.toggleAttribute('data-has-items', count > 0);
+    };
+
+    setCart(0);
+
+    const steps: Array<[number, () => void]> = [
+      ...Array.from(rows, (row, i): [number, () => void] => [
+        i === 0 ? 700 : 600,
+        () => {
+          row.classList.add('is-on');
+          setCart(i + 1);
+        },
+      ]),
+      [700, () => el.classList.add('is-charging')],
+      [260, () => el.classList.add('is-done')],
+    ];
+
+    const play = () => {
+      let delay = 0;
+      for (const [wait, run] of steps) {
+        delay += wait;
+        setTimeout(run, delay);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        play();
+      },
+      { threshold: 0.45 },
+    );
+    observer.observe(el);
+  }
+</script>
+
+<style>
+  .hv {
+    --unit: min(16px, calc((100vw - 2 * var(--gutter)) / 34));
+    position: relative;
+    width: 34em;
+    height: 39em;
+    margin-inline: auto;
+    font-size: var(--unit);
+    font-family: var(--font-body);
+  }
+
+  .phone {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 18.75em;
+    height: 38.5em;
+    padding: 0.55em;
+    border-radius: 3em;
+    background: #10201b;
+    box-shadow: var(--shadow-device), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 2.5em;
+    background: var(--surface);
+    font-size: 0.8125em;
+    color: var(--ink);
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 3.6em;
+    padding: 0 1.9em;
+    font-size: 0.92em;
+    font-weight: 650;
+  }
+
+  .island {
+    width: 7.2em;
+    height: 2.1em;
+    border-radius: 2em;
+    background: #10201b;
+  }
+
+  .status-icons {
+    display: flex;
+    gap: 0.25em;
+    align-items: flex-end;
+  }
+
+  .status-icons i {
+    width: 0.3em;
+    border-radius: 1px;
+    background: var(--ink);
+  }
+
+  .status-icons i:nth-child(1) { height: 0.5em; }
+  .status-icons i:nth-child(2) { height: 0.75em; }
+  .status-icons i:nth-child(3) { height: 1em; }
+
+  .pos-head {
+    padding: 0.6em 1.4em 0;
+  }
+
+  .pos-title {
+    font-family: var(--font-display);
+    font-size: 1.75em;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .pos-store {
+    color: var(--ink-faint);
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1.1em 1.4em 0;
+    height: 3.2em;
+    padding: 0 1em;
+    border-radius: 1em;
+    background: #f0f4f1;
+    color: var(--ink-faint);
+  }
+
+  .search svg {
+    width: 1.5em;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .cart-head {
+    display: flex;
+    justify-content: space-between;
+    margin: 1.5em 1.4em 0.4em;
+    font-weight: 650;
+  }
+
+  .cart-head span:last-child {
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+
+  .cart-empty {
+    display: none;
+    margin: 2.5em 1.4em 0;
+    text-align: center;
+    color: var(--ink-faint);
+  }
+
+  .hv[data-anim]:not([data-has-items]) .cart-empty {
+    display: block;
+  }
+
+  .cart {
+    list-style: none;
+    padding: 0 1.4em;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8em;
+    padding: 0.85em 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hv[data-anim] .row:not(.is-on) {
+    display: none;
+  }
+
+  .hv[data-anim] .row.is-on {
+    animation: row-in 420ms var(--ease-out);
+  }
+
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.6em);
+      background: rgb(229 255 84 / 0.35);
+    }
+  }
+
+  .row-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .row-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row-meta {
+    font-size: 0.92em;
+    color: var(--ink-faint);
+  }
+
+  .row-amount {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .checkout {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1em 1.4em 2em;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8em;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .charge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    height: 3.6em;
+    border-radius: 3em;
+    background: var(--green);
+    color: #fff;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    transition: transform 160ms var(--ease-out), opacity 200ms;
+  }
+
+  .hv[data-anim]:not([data-has-items]) .charge {
+    opacity: 0.35;
+  }
+
+  .hv.is-charging:not(.is-done) .charge {
+    transform: scale(0.96);
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: rgb(14 42 34 / 0.32);
+    transition: opacity 400ms var(--ease-out);
+  }
+
+  .sheet {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.6em 1.4em 2em;
+    border-radius: 1.8em 1.8em 0 0;
+    background: var(--surface);
+    text-align: center;
+    transition: transform 520ms var(--ease-out);
+  }
+
+  .hv[data-anim]:not(.is-done) .scrim {
+    opacity: 0;
+  }
+
+  .hv[data-anim]:not(.is-done) .sheet {
+    transform: translateY(105%);
+  }
+
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 3.6em;
+    height: 3.6em;
+    margin: 0 auto 0.8em;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+
+  .tick svg {
+    width: 1.8em;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+  }
+
+  .hv.is-done .tick svg {
+    animation: tick 500ms 260ms var(--ease-out) backwards;
+  }
+
+  @keyframes tick {
+    from {
+      stroke-dashoffset: 24;
+    }
+  }
+
+  .sheet-title {
+    font-family: var(--font-display);
+    font-size: 1.45em;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .sheet-sub {
+    color: var(--ink-faint);
+  }
+
+  .sheet-profit {
+    display: flex;
+    justify-content: space-between;
+    margin: 1.2em 0;
+    padding: 0.9em 1em;
+    border-radius: 1em;
+    background: #f0f4f1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet-profit strong {
+    color: var(--green);
+  }
+
+  .sheet-actions {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.6em;
+  }
+
+  .sheet-btn {
+    display: grid;
+    place-items: center;
+    height: 3.3em;
+    padding: 0 1.4em;
+    border-radius: 3em;
+    background: #f0f4f1;
+    font-weight: 650;
+  }
+
+  .sheet-btn-primary {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .printer {
+    position: absolute;
+    top: 10em;
+    left: 18.25em;
+    width: 15.5em;
+  }
+
+  .printer-body {
+    position: relative;
+    z-index: 2;
+    height: 3.75em;
+    border-radius: 1.1em 1.1em 0.5em 0.5em;
+    background: linear-gradient(#24342f, #142420);
+    box-shadow: var(--shadow-device);
+  }
+
+  .printer-body::after {
+    content: '';
+    position: absolute;
+    inset: auto 1em 0.55em;
+    height: 0.3em;
+    border-radius: 1em;
+    background: #050d0a;
+  }
+
+  .led {
+    position: absolute;
+    top: 0.9em;
+    right: 1.1em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0.5em var(--lime);
+  }
+
+  .hv.is-done .led {
+    animation: blink 300ms steps(2) 6;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  .feed {
+    margin: -0.7em 1.25em 0;
+    overflow: hidden;
+    filter: drop-shadow(0 0.9em 1.1em rgb(14 42 34 / 0.18));
+  }
+
+  .paper {
+    padding: 1.6em 1.1em 2em;
+    background: #fff;
+    color: #1a1a1a;
+    font-family: var(--font-receipt);
+    font-size: 0.6875em;
+    line-height: 1.55;
+    --tooth: 0.7em;
+    -webkit-mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+    transition: transform 1900ms cubic-bezier(0.45, 0, 0.55, 1) 350ms;
+  }
+
+  .hv[data-anim]:not(.is-done) .paper {
+    transform: translateY(-101%);
+  }
+
+  .paper hr {
+    margin: 0.7em 0;
+    border: 0;
+    border-top: 1px dashed #9a9a9a;
+  }
+
+  .r-center {
+    text-align: center;
+  }
+
+  .r-strong {
+    font-weight: 700;
+  }
+
+  .r-faint {
+    color: #8a8a8a;
+  }
+
+  .r-line {
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
