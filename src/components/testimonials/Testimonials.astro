@@ -1,0 +1,192 @@
+---
+interface Story {
+  quote: string;
+  shop: string;
+  kind: string;
+  place: string;
+  setup?: string;
+}
+
+const catalogueSetup =
+  'Most of their stock was already in the Oja catalogue, so they only added quantities and prices.';
+
+const stories: Story[] = [
+  {
+    quote:
+      'When the lounge got busy, people argued over whose turn was next and we lost track of who had paid. Now every player gets a receipt with a queue number, so everyone knows their turn and every game is paid for. If your shop gets crowded, Oja keeps it in order.',
+    shop: 'Vivid Gaming Experience',
+    kind: 'Gaming lounge',
+    place: 'Benin City',
+  },
+  {
+    quote:
+      'We used to check stock by hand and only found out a drug had run out when a customer asked for it. Now I can see what’s running low before it’s gone, and which products actually make us money. Any pharmacy owner should try it.',
+    shop: 'Chase Haven Pharmacy',
+    kind: 'Pharmacy',
+    place: 'Delta',
+    setup: catalogueSetup,
+  },
+  {
+    quote:
+      'With hundreds of small items, I never knew what was really selling or where money was leaking. Oja shows me my sales and stock every day, right on my phone. If you run a provision store, don’t wait to start.',
+    shop: 'Praise-Di Grocery Store',
+    kind: 'Provision store',
+    place: 'Benin City',
+    setup: catalogueSetup,
+  },
+];
+
+const [lead, ...rest] = stories;
+---
+
+<section class="section stories" aria-labelledby="stories-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="stories-title" class="section-title">What changes when a shop runs on Oja.</h2>
+    </div>
+
+    <figure class="story story-lead">
+      <blockquote>
+        <p>“{lead.quote}”</p>
+      </blockquote>
+      <figcaption>
+        <span class="story-shop">{lead.shop}</span>
+        <span class="story-meta">Owner, {lead.kind}, {lead.place}</span>
+      </figcaption>
+    </figure>
+
+    <div class="story-pair">
+      {
+        rest.map((s) => (
+          <figure class="story">
+            <blockquote>
+              <p>“{s.quote}”</p>
+            </blockquote>
+            <figcaption>
+              <span class="story-shop">{s.shop}</span>
+              <span class="story-meta">
+                Owner, {s.kind}, {s.place}
+              </span>
+            </figcaption>
+            {s.setup && (
+              <p class="story-setup">
+                <span class="dot" aria-hidden="true" />
+                <span>
+                  <strong>Selling within a day.</strong> {s.setup}
+                </span>
+              </p>
+            )}
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stories .section-head {
+    margin-bottom: var(--space-7);
+  }
+
+  .story blockquote p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .story-lead {
+    padding-bottom: var(--space-7);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .story-lead blockquote p {
+    max-width: 52rem;
+    font-size: var(--text-xl);
+  }
+
+  .story-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .story-pair .story {
+    padding-top: var(--space-7);
+  }
+
+  .story-pair .story:first-child {
+    padding-right: var(--space-7);
+    border-right: 1px solid var(--line);
+  }
+
+  .story-pair .story:last-child {
+    padding-left: var(--space-7);
+  }
+
+  .story-pair blockquote p {
+    font-size: var(--text-lg);
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-5);
+  }
+
+  .story-shop {
+    font-weight: 650;
+  }
+
+  .story-meta {
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+  }
+
+  .story-setup {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .story-setup strong {
+    color: var(--ink);
+  }
+
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.5em;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 0 1px rgb(14 42 34 / 0.2);
+  }
+
+  @media (max-width: 860px) {
+    .story-lead blockquote p {
+      font-size: var(--text-lg);
+    }
+
+    .story-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .story-pair .story:first-child {
+      padding-right: 0;
+      padding-bottom: var(--space-7);
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .story-pair .story:last-child {
+      padding-left: 0;
+    }
+  }
+</style>
