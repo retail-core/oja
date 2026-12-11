@@ -1,0 +1,140 @@
+---
+const queued = [
+  { label: 'Sale #0421', amount: '₦7,500' },
+  { label: 'Sale #0422', amount: '₦3,200' },
+  { label: 'Restock, Peak Milk 400g', amount: '+24 tins' },
+];
+---
+
+<section class="offline" aria-labelledby="offline-title">
+  <div class="container offline-grid">
+    <div class="offline-copy">
+      <h2 id="offline-title">No network? Keep selling.</h2>
+      <p>
+        Oja saves every sale, restock and expense on your phone first. When the connection comes
+        back, everything syncs to the cloud on its own. Nothing is lost.
+      </p>
+    </div>
+
+    <div class="offline-visual" aria-hidden="true">
+      <div class="status status-off">
+        <svg viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 8.6A5 5 0 0 0 6.5 18H17M12 6a6 6 0 0 1 5.7 4.2A4 4 0 0 1 20.5 16" /></svg>
+        Offline, saving to this phone
+      </div>
+      <ul class="queue">
+        {
+          queued.map((q) => (
+            <li>
+              <span>{q.label}</span>
+              <span class="queue-amount">{q.amount}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="status status-on">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        Back online, 3 changes synced
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offline {
+    padding-block: var(--space-8);
+    background: var(--deep);
+    color: var(--on-deep);
+  }
+
+  .offline-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .offline-copy h2 {
+    font-size: var(--text-2xl);
+    font-variation-settings: 'opsz' 48;
+    color: #fff;
+  }
+
+  .offline-copy p {
+    max-width: 34rem;
+    margin-top: var(--space-4);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--on-deep-soft);
+  }
+
+  .offline-visual {
+    display: grid;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+  }
+
+  .status svg {
+    flex: none;
+    width: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .status-off {
+    border: 1px dashed rgb(255 255 255 / 0.22);
+    color: var(--on-deep-soft);
+  }
+
+  .status-on {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  .queue {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background: rgb(255 255 255 / 0.06);
+    list-style: none;
+  }
+
+  .queue li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .queue li:last-child {
+    border-bottom: 0;
+  }
+
+  .queue-amount {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .offline-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .offline-copy p {
+      font-size: var(--text-md);
+    }
+  }
+</style>
