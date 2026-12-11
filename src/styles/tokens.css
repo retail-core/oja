@@ -2,8 +2,10 @@
   --ink: #0e2a22;
   --ink-soft: #46605a;
   --ink-faint: #7c8f89;
-  --green: #004a3d;
-  --green-hover: #00382e;
+  /* --green: #004a3d;
+  --green-hover: #00382e; */
+  --green: #007461;
+  --green-hover: #005d4e;
   --lime: #e5ff54;
   --paper: #f7f9f6;
   --surface: #ffffff;

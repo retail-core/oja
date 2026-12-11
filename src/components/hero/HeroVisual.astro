@@ -1,124 +1,255 @@
 ---
-const cart = [
-  { name: 'Nivea Body Lotion 400ml', qty: 1, price: 6800 },
-  { name: 'African Black Soap 250g', qty: 2, price: 2500 },
-  { name: 'Vaseline Jelly 250ml', qty: 1, price: 3200 },
+import eva from '../../assets/products/eva-premium-table-water-bottle-75cl.webp';
+import egg from '../../assets/products/egg.webp';
+import nova from '../../assets/products/mamuda-nova-perfumed-jelly-125g.webp';
+import hollandia from '../../assets/products/hollandia-yoghurt-drink-sweetened-1l.webp';
+import oralB from '../../assets/products/oral-b-pro-health-family-size-toothpaste-93g.webp';
+import fab from '../../assets/products/parle-hide-seek-fab-vanilla-100g.webp';
+import viva from '../../assets/products/viva-plus-detergent-powder-170g.webp';
+import fanta from '../../assets/products/fanta-orange-flavored-drink-50cl-pet.webp';
+import bnc from '../../assets/products/bnc-mosquito-spray-400ml.webp';
+
+const products = {
+  eva: { name: 'Eva Premium Table Water Bottle', size: '75cl', price: 500, img: eva },
+  egg: { name: 'Egg', size: '', price: 250, img: egg },
+  nova: { name: 'Mamuda Nova Perfumed Jelly', size: '125g', price: 600, img: nova },
+  hollandia: { name: 'Hollandia Yoghurt Drink Sweetened', size: '1L', price: 1300, img: hollandia },
+  oralB: { name: 'Oral-B Pro Health Family Size Toothpaste', size: '93g', price: 2000, img: oralB },
+  fab: { name: 'Parle Hide & Seek Fab Vanilla', size: '100g', price: 500, img: fab },
+  viva: { name: 'Viva Plus Detergent Powder', size: '170g', price: 500, img: viva },
+  fanta: { name: 'Fanta Orange Flavored Drink PET', size: '50cl', price: 600, img: fanta },
+  bnc: { name: 'BNC Mosquito Spray', size: '400ml', price: 2500, img: bnc },
+};
+
+type Key = keyof typeof products;
+
+const grid: Key[] = ['eva', 'egg', 'nova', 'hollandia', 'oralB', 'fab', 'viva', 'fanta', 'bnc'];
+const cart: Array<{ key: Key; qty: number }> = [
+  { key: 'oralB', qty: 1 },
+  { key: 'hollandia', qty: 1 },
+  { key: 'fab', qty: 3 },
 ];
-const profit = 4150;
+const taps: Key[] = cart.flatMap((line) => Array<Key>(line.qty).fill(line.key));
+
+const total = cart.reduce((sum, l) => sum + products[l.key].price * l.qty, 0);
+const units = cart.reduce((sum, l) => sum + l.qty, 0);
+const runningTotals = taps.map((_, i) => taps.slice(0, i + 1).reduce((s, k) => s + products[k].price, 0));
+
+const today = { revenueBefore: 76350, profitBefore: 23507, profitOnSale: 1350 };
+const revenueAfter = today.revenueBefore + total;
+const profitAfter = today.profitBefore + today.profitOnSale;
 
 const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`;
 const plain = (n: number) => n.toLocaleString('en-NG');
-const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
-const units = cart.reduce((sum, item) => sum + item.qty, 0);
+
+const store = { name: 'PRAISE-DI GROCERY', address: 'Benin City' };
+const receipt = { no: '000418', ref: '#a3f9c2', date: '11/12/2026 15:26', paid: 'Transfer' };
+const receiptName: Record<Key, string> = {
+  eva: 'Eva Premium Table Water',
+  egg: 'Egg',
+  nova: 'Mamuda Nova Perfumed Jelly',
+  hollandia: 'Hollandia Yoghurt Drink 1L',
+  oralB: 'Oral-B Pro Health 93g',
+  fab: 'Parle Hide & Seek Fab Vanilla',
+  viva: 'Viva Plus Detergent 170g',
+  fanta: 'Fanta Orange 50cl',
+  bnc: 'BNC Mosquito Spray 400ml',
+};
 ---
 
 <div
   class="hv"
   data-hero-visual
-  data-totals={JSON.stringify(cart.map((_, i) => cart.slice(0, i + 1).reduce((s, x) => s + x.qty * x.price, 0)))}
-  data-units={JSON.stringify(cart.map((_, i) => cart.slice(0, i + 1).reduce((s, x) => s + x.qty, 0)))}
+  data-taps={JSON.stringify(taps)}
+  data-totals={JSON.stringify(runningTotals)}
+  data-revenue={JSON.stringify([today.revenueBefore, revenueAfter])}
+  data-profit={JSON.stringify([today.profitBefore, profitAfter])}
   role="img"
-  aria-label={`Oja point of sale recording a ${naira(total)} sale with ${naira(profit)} profit, and the printed receipt`}
+  aria-label={`Oja point of sale: a ${naira(total)} sale is recorded, the receipt prints and today's gross profit updates to ${naira(profitAfter)}`}
 >
   <div class="phone" aria-hidden="true">
     <div class="screen">
       <div class="status">
-        <span>10:24</span>
+        <span>15:26</span>
         <span class="island"></span>
         <span class="status-icons"><i></i><i></i><i></i></span>
       </div>
 
-      <div class="pos-head">
-        <p class="pos-title">New sale</p>
-        <p class="pos-store">Blair Cosmetics</p>
+      <div class="topbar">
+        <span>Point of Sale</span>
+        <span class="topbar-icons">
+          <svg viewBox="0 0 24 24"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13.5 8v8M17 8v8" /></svg>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+        </span>
       </div>
 
-      <div class="search">
-        <span>Search or scan a product</span>
-        <svg viewBox="0 0 20 20"><path d="M2 6V3h3M15 3h3v3M18 14v3h-3M5 17H2v-3M6 7v6M9 7v6M11.5 7v6M14 7v6" /></svg>
+      <div class="pills">
+        <span class="is-on">All</span>
+        <span>Categories <svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" /></svg></span>
+        <span>Drinks</span>
+        <span>Personal hygiene</span>
       </div>
 
-      <div class="cart-head">
-        <span>Cart</span>
-        <span data-units-label>{units} items</span>
-      </div>
-
-      <p class="cart-empty">Scan or search to add items</p>
-
-      <ul class="cart">
+      <ul class="grid">
         {
-          cart.map((item) => (
-            <li class="row">
-              <span class="row-main">
-                <span class="row-name">{item.name}</span>
-                <span class="row-meta">
-                  {item.qty} × {naira(item.price)}
+          grid.map((key) => {
+            const p = products[key];
+            return (
+              <li data-tile={key}>
+                <span class="tile-img">
+                  <img src={p.img.src} width="200" height="200" alt="" loading="eager" decoding="async" />
+                  <span class="tap" />
                 </span>
-              </span>
-              <span class="row-amount">{naira(item.qty * item.price)}</span>
-            </li>
-          ))
+                <span class="tile-name">{p.name}</span>
+                <span class="tile-price">
+                  <strong>{naira(p.price)}</strong> {p.size}
+                </span>
+              </li>
+            );
+          })
         }
       </ul>
 
-      <div class="checkout">
-        <div class="total">
-          <span>Total</span>
-          <span data-total>{naira(total)}</span>
-        </div>
-        <div class="charge">Charge <span data-total>{naira(total)}</span></div>
+      <div class="charge">
+        <span class="charge-sum">
+          <strong data-charge-total>{naira(total)}</strong>
+          <span data-charge-units>{units} items</span>
+        </span>
+        <span class="charge-cta">
+          Charge
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </span>
       </div>
 
+      <nav class="tabs">
+        <span class="is-on">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7" /><circle cx="9.5" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>
+          POS
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg>
+          Products
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2zM8.5 9h7M8.5 13h7" /></svg>
+          Sales
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></svg>
+          More
+        </span>
+      </nav>
+
       <div class="scrim"></div>
-      <div class="sheet">
+
+      <div class="sheet sheet-cart">
+        <span class="grabber"></span>
+        <div class="cart-head">
+          <svg viewBox="0 0 24 24"><path d="M5 5h14v12H9l-4 3z M8.5 9.5h7M8.5 12.5h5" /></svg>
+          <span>
+            <span class="cart-label">New Sale</span>
+            <strong>#{receipt.no}</strong>
+          </span>
+        </div>
+        <ul class="cart-lines">
+          {
+            cart.map(({ key, qty }) => {
+              const p = products[key];
+              return (
+                <li>
+                  <img src={p.img.src} width="200" height="200" alt="" decoding="async" />
+                  <span class="line-text">
+                    <span class="line-name">
+                      <span>{p.name}</span>
+                      <em>{p.size}</em>
+                    </span>
+                    <span class="line-price">{naira(p.price)}</span>
+                  </span>
+                  <span class="stepper">
+                    <i>−</i>
+                    <b>{qty}</b>
+                    <i>+</i>
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ul>
+        <div class="cart-options">
+          <span class="toggle-row"><span class="toggle"></span>Print receipt</span>
+          <span class="discount">
+            <svg viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z" /><circle cx="8" cy="8.5" r="1.3" /></svg>
+            Add discount
+          </span>
+        </div>
+        <div class="segment" data-segment>
+          <span>Cash</span>
+          <span class="is-on">Transfer</span>
+          <span>Credit</span>
+        </div>
+        <div class="cart-actions">
+          <span class="btn-invoice">Invoice</span>
+          <span class="btn-place">
+            Place Order <strong>{naira(total)}</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="sheet sheet-done">
+        <span class="grabber"></span>
         <span class="tick">
           <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
         </span>
-        <p class="sheet-title">Sale recorded</p>
-        <p class="sheet-sub">{naira(total)} paid in cash</p>
-        <div class="sheet-profit">
-          <span>Profit on this sale</span>
-          <strong>{naira(profit)}</strong>
-        </div>
-        <div class="sheet-actions">
-          <span class="sheet-btn sheet-btn-primary">Print receipt</span>
-          <span class="sheet-btn">Share</span>
-        </div>
+        <p>Sale recorded</p>
       </div>
     </div>
   </div>
 
   <div class="printer" aria-hidden="true">
-    <div class="printer-body">
-      <span class="led"></span>
-    </div>
+    <div class="printer-body"><span class="led"></span></div>
     <div class="feed">
       <div class="paper">
-        <p class="r-center r-strong">BLAIR COSMETICS</p>
-        <p class="r-center">Lagos</p>
-        <p class="r-center">11 Dec 2026, 10:24</p>
-        <p class="r-center">Queue no. 018</p>
+        <p class="r-store">{store.name}</p>
+        <p class="r-center">{store.address}</p>
+        <hr />
+        <p class="r-line"><span>No</span><span>{receipt.no}</span></p>
+        <p class="r-line"><span>Ref</span><span>{receipt.ref}</span></p>
+        <p class="r-line"><span>Date</span><span>{receipt.date}</span></p>
         <hr />
         {
-          cart.map((item) => (
+          cart.map(({ key, qty }) => (
             <>
-              <p>{item.name}</p>
+              <p>{receiptName[key]}</p>
               <p class="r-line">
                 <span>
-                  {item.qty} x {plain(item.price)}
+                  {'\u00a0\u00a0'}
+                  {qty} x {plain(products[key].price)}
                 </span>
-                <span>{plain(item.qty * item.price)}</span>
+                <span>{plain(products[key].price * qty)}</span>
               </p>
             </>
           ))
         }
         <hr />
-        <p class="r-line r-strong"><span>TOTAL</span><span>{naira(total)}</span></p>
-        <p class="r-line"><span>Cash</span><span>{naira(total)}</span></p>
+        <p class="r-line r-strong"><span>TOTAL (NGN)</span><span>{plain(total)}</span></p>
+        <p class="r-line"><span>Paid:</span><span>{receipt.paid}</span></p>
         <hr />
-        <p class="r-center">Thank you. Come again.</p>
-        <p class="r-center r-faint">Powered by Oja</p>
+        <p class="r-center">Thank you for your patronage</p>
       </div>
+    </div>
+  </div>
+
+  <div class="today" aria-hidden="true">
+    <p class="today-label">Today</p>
+    <div class="today-row">
+      <span>
+        <span class="today-key">Gross profit</span>
+        <strong data-today-profit>{naira(profitAfter)}</strong>
+      </span>
+      <span>
+        <span class="today-key">Revenue</span>
+        <strong data-today-revenue>{naira(revenueAfter)}</strong>
+      </span>
     </div>
   </div>
 </div>
@@ -128,6 +259,7 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     const el = document.currentScript.previousElementSibling;
     if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
     el.dataset.anim = '';
+    el.dataset.step = 'grid';
   })();
 </script>
 
@@ -135,33 +267,59 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
   const el = document.querySelector<HTMLElement>('[data-hero-visual]');
 
   if (el && 'anim' in el.dataset) {
+    const taps: string[] = JSON.parse(el.dataset.taps!);
     const totals: number[] = JSON.parse(el.dataset.totals!);
-    const units: number[] = JSON.parse(el.dataset.units!);
-    const rows = el.querySelectorAll<HTMLElement>('.row');
-    const totalEls = el.querySelectorAll<HTMLElement>('[data-total]');
-    const unitsLabel = el.querySelector<HTMLElement>('[data-units-label]')!;
+    const [revenueBefore, revenueAfter]: number[] = JSON.parse(el.dataset.revenue!);
+    const [profitBefore, profitAfter]: number[] = JSON.parse(el.dataset.profit!);
     const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`;
+    const $ = (s: string) => el.querySelector<HTMLElement>(s)!;
 
-    const setCart = (count: number) => {
-      const total = count ? totals[count - 1] : 0;
-      const qty = count ? units[count - 1] : 0;
-      totalEls.forEach((t) => (t.textContent = naira(total)));
-      unitsLabel.textContent = `${qty} ${qty === 1 ? 'item' : 'items'}`;
-      el.toggleAttribute('data-has-items', count > 0);
+    const chargeTotal = $('[data-charge-total]');
+    const chargeUnits = $('[data-charge-units]');
+    const todayProfit = $('[data-today-profit]');
+    const todayRevenue = $('[data-today-revenue]');
+    const segment = el.querySelectorAll<HTMLElement>('[data-segment] span');
+
+    todayProfit.textContent = naira(profitBefore);
+    todayRevenue.textContent = naira(revenueBefore);
+    segment.forEach((s, i) => s.classList.toggle('is-on', i === 0));
+
+    const tap = (target: HTMLElement) => {
+      target.classList.remove('is-tapped');
+      void target.offsetWidth;
+      target.classList.add('is-tapped');
     };
 
-    setCart(0);
+    const countUp = (node: HTMLElement, from: number, to: number, ms: number) => {
+      const start = performance.now();
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - start) / ms);
+        node.textContent = naira(Math.round(from + (to - from) * (1 - (1 - t) ** 3)));
+        if (t < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
 
     const steps: Array<[number, () => void]> = [
-      ...Array.from(rows, (row, i): [number, () => void] => [
-        i === 0 ? 700 : 600,
+      ...taps.map((key, i): [number, () => void] => [
+        i === 0 ? 700 : taps[i - 1] === key ? 260 : 520,
         () => {
-          row.classList.add('is-on');
-          setCart(i + 1);
+          tap(el.querySelector<HTMLElement>(`[data-tile="${key}"]`)!);
+          chargeTotal.textContent = naira(totals[i]);
+          chargeUnits.textContent = `${i + 1} ${i === 0 ? 'item' : 'items'}`;
+          el.toggleAttribute('data-has-items', true);
         },
       ]),
-      [700, () => el.classList.add('is-charging')],
-      [260, () => el.classList.add('is-done')],
+      [750, () => tap($('.charge'))],
+      [220, () => (el.dataset.step = 'cart')],
+      [900, () => segment.forEach((s, i) => s.classList.toggle('is-on', i === 1))],
+      [650, () => tap($('.btn-place'))],
+      [220, () => (el.dataset.step = 'done')],
+      [2200, () => {
+        el.classList.add('is-counted');
+        countUp(todayProfit, profitBefore, profitAfter, 700);
+        countUp(todayRevenue, revenueBefore, revenueAfter, 700);
+      }],
     ];
 
     const play = () => {
@@ -187,9 +345,16 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
 <style>
   .hv {
     --unit: min(16px, calc((100vw - 2 * var(--gutter)) / 34));
+    --app-green: #007461;
+    --app-mint: #def5ef;
+    --app-tile: #e6e7eb;
+    --app-bg: #f2f3f5;
+    --app-ink: #1c1c1e;
+    --app-soft: #6e6e73;
+    --app-line: #dcdde1;
     position: relative;
     width: 34em;
-    height: 39em;
+    height: 40em;
     margin-inline: auto;
     font-size: var(--unit);
     font-family: var(--font-body);
@@ -199,7 +364,7 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     position: absolute;
     inset: 0 auto auto 0;
     width: 18.75em;
-    height: 38.5em;
+    height: 39.5em;
     padding: 0.55em;
     border-radius: 3em;
     background: #10201b;
@@ -211,9 +376,17 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     height: 100%;
     overflow: hidden;
     border-radius: 2.5em;
-    background: var(--surface);
-    font-size: 0.8125em;
-    color: var(--ink);
+    background: var(--app-bg);
+    font-size: 0.75em;
+    color: var(--app-ink);
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .status {
@@ -221,14 +394,13 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     align-items: center;
     justify-content: space-between;
     height: 3.6em;
-    padding: 0 1.9em;
-    font-size: 0.92em;
+    padding: 0 2em;
     font-weight: 650;
   }
 
   .island {
-    width: 7.2em;
-    height: 2.1em;
+    width: 7.5em;
+    height: 2.2em;
     border-radius: 2em;
     background: #10201b;
   }
@@ -240,211 +412,515 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
   }
 
   .status-icons i {
-    width: 0.3em;
+    width: 0.32em;
     border-radius: 1px;
-    background: var(--ink);
+    background: var(--app-ink);
   }
 
   .status-icons i:nth-child(1) { height: 0.5em; }
   .status-icons i:nth-child(2) { height: 0.75em; }
   .status-icons i:nth-child(3) { height: 1em; }
 
-  .pos-head {
-    padding: 0.6em 1.4em 0;
-  }
-
-  .pos-title {
-    font-family: var(--font-display);
-    font-size: 1.75em;
-    font-weight: 650;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
-
-  .pos-store {
-    color: var(--ink-faint);
-  }
-
-  .search {
+  .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 1.1em 1.4em 0;
-    height: 3.2em;
-    padding: 0 1em;
-    border-radius: 1em;
-    background: #f0f4f1;
-    color: var(--ink-faint);
+    margin: 0.2em 0.9em 0;
+    height: 4em;
+    padding: 0 1.3em;
+    border: 1px solid var(--app-line);
+    border-radius: 2.5em;
+    background: #fff;
+    font-size: 1.05em;
+    font-weight: 600;
   }
 
-  .search svg {
-    width: 1.5em;
-    fill: none;
-    stroke: var(--green);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-  }
-
-  .cart-head {
+  .topbar-icons {
     display: flex;
-    justify-content: space-between;
-    margin: 1.5em 1.4em 0.4em;
-    font-weight: 650;
+    gap: 1.2em;
   }
 
-  .cart-head span:last-child {
-    font-weight: 500;
-    color: var(--ink-faint);
+  .topbar svg {
+    width: 1.55em;
   }
 
-  .cart-empty {
-    display: none;
-    margin: 2.5em 1.4em 0;
-    text-align: center;
-    color: var(--ink-faint);
+  .pills {
+    display: flex;
+    gap: 0.45em;
+    margin: 0.9em 0 0 0.9em;
+    overflow: hidden;
+    white-space: nowrap;
   }
 
-  .hv[data-anim]:not([data-has-items]) .cart-empty {
-    display: block;
+  .pills span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.55em 1.05em;
+    border: 1px solid var(--app-line);
+    border-radius: 2em;
+    background: #fff;
   }
 
-  .cart {
+  .pills svg {
+    width: 0.9em;
+  }
+
+  .pills .is-on {
+    border-color: var(--app-green);
+    background: var(--app-mint);
+    color: var(--app-green);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3em 0.7em;
+    margin-top: 0.9em;
+    padding: 0 0.9em;
     list-style: none;
-    padding: 0 1.4em;
   }
 
-  .row {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.8em;
-    padding: 0.85em 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .hv[data-anim] .row:not(.is-on) {
-    display: none;
-  }
-
-  .hv[data-anim] .row.is-on {
-    animation: row-in 420ms var(--ease-out);
-  }
-
-  @keyframes row-in {
-    from {
-      opacity: 0;
-      transform: translateY(-0.6em);
-      background: rgb(229 255 84 / 0.35);
-    }
-  }
-
-  .row-main {
+  .grid li {
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
 
-  .row-name {
-    font-weight: 600;
-    white-space: nowrap;
+  .tile-img {
+    position: relative;
+    display: block;
+    aspect-ratio: 1.45;
     overflow: hidden;
-    text-overflow: ellipsis;
+    border: 1px solid #dadbe0;
+    border-radius: 0.9em;
+    background: var(--app-tile);
   }
 
-  .row-meta {
-    font-size: 0.92em;
-    color: var(--ink-faint);
+  .tile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
-  .row-amount {
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .checkout {
+  .tap {
     position: absolute;
-    inset: auto 0 0;
-    padding: 1em 1.4em 2em;
-    border-top: 1px solid var(--line);
-    background: var(--surface);
+    inset: 0;
+    margin: auto;
+    width: 3.2em;
+    height: 3.2em;
+    border-radius: 50%;
+    background: rgb(0 116 97 / 0.35);
+    opacity: 0;
+    transform: scale(0.3);
   }
 
-  .total {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.8em;
+  .is-tapped .tap,
+  .charge.is-tapped::after,
+  .btn-place.is-tapped::after {
+    animation: tap 420ms var(--ease-out);
+  }
+
+  @keyframes tap {
+    0% {
+      opacity: 1;
+      transform: scale(0.3);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+
+  .is-tapped .tile-img {
+    animation: press 260ms var(--ease-out);
+  }
+
+  @keyframes press {
+    50% {
+      transform: scale(0.95);
+    }
+  }
+
+  .tile-name {
+    display: -webkit-box;
+    margin-top: 0.45em;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.25;
+  }
+
+  .tile-price {
+    margin-top: 0.15em;
+    color: var(--app-soft);
+    white-space: nowrap;
+  }
+
+  .tile-price strong {
+    color: var(--app-ink);
     font-weight: 650;
-    font-variant-numeric: tabular-nums;
   }
 
   .charge {
+    position: absolute;
+    right: 0.9em;
+    bottom: 6.6em;
+    left: 0.9em;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.3em;
-    height: 3.6em;
-    border-radius: 3em;
-    background: var(--green);
+    justify-content: space-between;
+    height: 4.6em;
+    padding: 0 1.5em;
+    overflow: hidden;
+    border-radius: 2.5em;
+    background: var(--app-green);
     color: #fff;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-    transition: transform 160ms var(--ease-out), opacity 200ms;
+    transition: transform 420ms var(--ease-out), opacity 300ms;
+  }
+
+  .charge::after,
+  .btn-place::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4em;
+    height: 4em;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.35);
+    opacity: 0;
   }
 
   .hv[data-anim]:not([data-has-items]) .charge {
-    opacity: 0.35;
+    opacity: 0;
+    transform: translateY(1.5em);
   }
 
-  .hv.is-charging:not(.is-done) .charge {
-    transform: scale(0.96);
+  .charge-sum {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .charge-sum strong {
+    font-family: var(--font-display);
+    font-size: 1.6em;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .charge-sum span {
+    font-size: 0.9em;
+    opacity: 0.85;
+  }
+
+  .charge-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 1.15em;
+    font-weight: 600;
+  }
+
+  .charge-cta svg {
+    width: 1.3em;
+  }
+
+  .tabs {
+    position: absolute;
+    right: 0.9em;
+    bottom: 1.4em;
+    left: 0.9em;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 4.6em;
+    border: 1px solid var(--app-line);
+    border-radius: 2.5em;
+    background: #fff;
+    color: var(--app-soft);
+    font-size: 0.85em;
+  }
+
+  .tabs span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2em;
+  }
+
+  .tabs svg {
+    width: 1.7em;
+  }
+
+  .tabs .is-on {
+    color: var(--app-ink);
+    font-weight: 600;
   }
 
   .scrim {
     position: absolute;
     inset: 0;
-    background: rgb(14 42 34 / 0.32);
-    transition: opacity 400ms var(--ease-out);
+    background: rgb(28 28 30 / 0.42);
+    transition: opacity 360ms var(--ease-out);
   }
 
   .sheet {
     position: absolute;
     inset: auto 0 0;
-    padding: 1.6em 1.4em 2em;
-    border-radius: 1.8em 1.8em 0 0;
-    background: var(--surface);
-    text-align: center;
-    transition: transform 520ms var(--ease-out);
+    padding: 0.8em 1.2em 1.6em;
+    border-radius: 2em 2em 0 0;
+    background: #fff;
+    transition: transform 480ms var(--ease-out);
   }
 
-  .hv[data-anim]:not(.is-done) .scrim {
+  .grabber {
+    display: block;
+    width: 3em;
+    height: 0.3em;
+    margin: 0 auto 1em;
+    border-radius: 1em;
+    background: var(--app-line);
+  }
+
+  .hv[data-anim][data-step='grid'] .scrim {
     opacity: 0;
   }
 
-  .hv[data-anim]:not(.is-done) .sheet {
+  .hv[data-anim]:not([data-step='cart']) .sheet-cart,
+  .hv:not([data-anim]) .sheet-cart,
+  .hv[data-anim]:not([data-step='done']) .sheet-done {
     transform: translateY(105%);
+  }
+
+  .cart-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    margin-bottom: 0.6em;
+  }
+
+  .cart-head svg {
+    width: 2em;
+    color: var(--app-soft);
+  }
+
+  .cart-head > span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .cart-label {
+    color: var(--app-soft);
+  }
+
+  .cart-lines {
+    list-style: none;
+  }
+
+  .cart-lines li {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.75em 0;
+    border-bottom: 1px dashed var(--app-line);
+  }
+
+  .cart-lines li:last-child {
+    border-bottom: 0;
+  }
+
+  .cart-lines img {
+    flex: none;
+    width: 2.8em;
+    height: 2.8em;
+    object-fit: contain;
+  }
+
+  .line-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .line-name {
+    display: flex;
+    gap: 0.4em;
+    min-width: 0;
+  }
+
+  .line-name span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .line-name em {
+    flex: none;
+    font-style: normal;
+    color: var(--app-soft);
+  }
+
+  .line-price {
+    color: var(--app-soft);
+  }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    flex: none;
+  }
+
+  .stepper i {
+    display: grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    border: 1px solid var(--app-soft);
+    border-radius: 0.6em;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  .stepper b {
+    min-width: 0.8em;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .cart-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0.6em 0 0.8em;
+    padding-top: 0.8em;
+    border-top: 1px solid var(--app-line);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  .toggle {
+    position: relative;
+    width: 2.6em;
+    height: 1.5em;
+    border-radius: 1em;
+    background: var(--app-green);
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 0.2em;
+    right: 0.2em;
+    width: 1.1em;
+    height: 1.1em;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .discount {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--app-green);
+  }
+
+  .discount svg {
+    width: 1.3em;
+  }
+
+  .segment {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0.25em;
+    border-radius: 2em;
+    background: var(--app-tile);
+    color: var(--app-soft);
+    text-align: center;
+  }
+
+  .segment span {
+    padding: 0.55em 0;
+    border-radius: 2em;
+    transition: background-color 200ms, color 200ms;
+  }
+
+  .segment .is-on {
+    background: #fff;
+    color: var(--app-ink);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+
+  .cart-actions {
+    display: grid;
+    grid-template-columns: 1fr 2.3fr;
+    gap: 0.6em;
+    margin-top: 0.6em;
+  }
+
+  .btn-invoice,
+  .btn-place {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 3.6em;
+    overflow: hidden;
+    border-radius: 1.2em;
+    font-weight: 600;
+  }
+
+  .btn-invoice {
+    justify-content: center;
+    background: var(--app-tile);
+  }
+
+  .btn-place {
+    justify-content: space-between;
+    padding: 0 1.1em;
+    background: var(--app-green);
+    color: #fff;
+  }
+
+  .btn-place strong {
+    font-family: var(--font-display);
+    font-size: 1.3em;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet-done {
+    padding-bottom: 3em;
+    text-align: center;
   }
 
   .tick {
     display: grid;
     place-items: center;
-    width: 3.6em;
-    height: 3.6em;
-    margin: 0 auto 0.8em;
+    width: 4.4em;
+    height: 4.4em;
+    margin: 1.4em auto 1.1em;
     border-radius: 50%;
-    background: var(--lime);
+    background: #d6f1ea;
   }
 
   .tick svg {
-    width: 1.8em;
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width: 2.2em;
+    stroke: var(--app-green);
+    stroke-width: 2;
     stroke-dasharray: 24;
   }
 
-  .hv.is-done .tick svg {
-    animation: tick 500ms 260ms var(--ease-out) backwards;
+  .hv[data-step='done'] .tick svg {
+    animation: tick 500ms 280ms var(--ease-out) backwards;
   }
 
   @keyframes tick {
@@ -453,55 +929,16 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     }
   }
 
-  .sheet-title {
+  .sheet-done p {
     font-family: var(--font-display);
-    font-size: 1.45em;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-  }
-
-  .sheet-sub {
-    color: var(--ink-faint);
-  }
-
-  .sheet-profit {
-    display: flex;
-    justify-content: space-between;
-    margin: 1.2em 0;
-    padding: 0.9em 1em;
-    border-radius: 1em;
-    background: #f0f4f1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .sheet-profit strong {
-    color: var(--green);
-  }
-
-  .sheet-actions {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.6em;
-  }
-
-  .sheet-btn {
-    display: grid;
-    place-items: center;
-    height: 3.3em;
-    padding: 0 1.4em;
-    border-radius: 3em;
-    background: #f0f4f1;
-    font-weight: 650;
-  }
-
-  .sheet-btn-primary {
-    background: var(--green);
-    color: #fff;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .printer {
     position: absolute;
-    top: 10em;
+    top: 3.5em;
     left: 18.25em;
     width: 15.5em;
   }
@@ -535,7 +972,7 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     box-shadow: 0 0 0.5em var(--lime);
   }
 
-  .hv.is-done .led {
+  .hv[data-step='done'] .led {
     animation: blink 300ms steps(2) 6;
   }
 
@@ -546,19 +983,20 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
   }
 
   .feed {
-    margin: -0.7em 1.25em 0;
+    margin: -0.7em 1em 0;
     overflow: hidden;
     filter: drop-shadow(0 0.9em 1.1em rgb(14 42 34 / 0.18));
   }
 
   .paper {
-    padding: 1.6em 1.1em 2em;
+    padding: 1.5em 0.9em 1.9em;
     background: #fff;
     color: #1a1a1a;
     font-family: var(--font-receipt);
-    font-size: 0.6875em;
-    line-height: 1.55;
-    --tooth: 0.7em;
+    font-size: 0.6em;
+    line-height: 1.5;
+    white-space: nowrap;
+    --tooth: 0.8em;
     -webkit-mask:
       linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
       conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
@@ -568,14 +1006,26 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     transition: transform 1900ms cubic-bezier(0.45, 0, 0.55, 1) 350ms;
   }
 
-  .hv[data-anim]:not(.is-done) .paper {
+  .hv[data-anim]:not([data-step='done']) .paper {
     transform: translateY(-101%);
   }
 
+  .paper p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .paper hr {
-    margin: 0.7em 0;
+    margin: 0.6em 0;
     border: 0;
     border-top: 1px dashed #9a9a9a;
+  }
+
+  .r-store {
+    font-size: 1.55em;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.02em;
   }
 
   .r-center {
@@ -586,12 +1036,60 @@ const units = cart.reduce((sum, item) => sum + item.qty, 0);
     font-weight: 700;
   }
 
-  .r-faint {
-    color: #8a8a8a;
-  }
-
   .r-line {
     display: flex;
     justify-content: space-between;
+  }
+
+  .today {
+    position: absolute;
+    right: 0;
+    bottom: 0.5em;
+    width: 15.5em;
+    padding: 1.1em 1.25em;
+    border: 1px solid var(--line);
+    border-radius: 1.25em;
+    background: var(--surface);
+    box-shadow: var(--shadow-device);
+    font-size: 0.875em;
+    transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+  }
+
+  .hv[data-anim]:not(.is-counted) .today {
+    opacity: 0;
+    transform: translateY(0.8em);
+  }
+
+  .today-label {
+    font-weight: 650;
+  }
+
+  .today-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8em;
+    margin-top: 0.6em;
+  }
+
+  .today-row > span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .today-key {
+    font-size: 0.85em;
+    color: var(--ink-faint);
+  }
+
+  .today-row strong {
+    font-family: var(--font-display);
+    font-size: 1.35em;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .today-row > span:first-child strong {
+    color: var(--green);
   }
 </style>
