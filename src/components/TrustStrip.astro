@@ -1,0 +1,92 @@
+---
+const shops = [
+  { name: 'Vivid Gaming Experience', kind: 'Gaming lounge' },
+  { name: 'Blair Cosmetics', kind: 'Beauty store' },
+  { name: 'Chase Haven Pharmacy', kind: 'Pharmacy' },
+  { name: 'Want‑More‑Food', kind: 'Restaurant' },
+];
+---
+
+<section class="trust" aria-labelledby="trust-title">
+  <div class="container trust-inner">
+    <h2 id="trust-title" class="trust-title">Shops already running on Oja</h2>
+    <ul class="trust-list">
+      {
+        shops.map((shop) => (
+          <li>
+            <span class="shop-name">{shop.name}</span>
+            <span class="shop-kind">{shop.kind}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .trust {
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .trust-inner {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-6);
+  }
+
+  .trust-title {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+
+  .trust-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+  }
+
+  .trust-list li {
+    display: flex;
+    flex-direction: column;
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--line);
+  }
+
+  .shop-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .shop-kind {
+    font-size: var(--text-xs);
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 1000px) {
+    .trust-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .trust-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .trust-list li {
+      padding-left: var(--space-4);
+    }
+  }
+</style>

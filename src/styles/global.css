@@ -134,3 +134,32 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.section-head {
+  max-width: 40rem;
+  margin-bottom: var(--space-8);
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  font-variation-settings: 'opsz' 48;
+}
+
+.section-lede {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .section-lede {
+    font-size: var(--text-md);
+  }
+}

@@ -7,7 +7,7 @@ export const site = {
 
   links: {
     playStore: 'https://play.google.com/store/apps/details?id=com.lynx.jarabiz',
-    appStore: '',
+    appStore: 'https://apps.apple.com/ng/app/id6819457739',
     whatsapp: 'https://wa.me/2349136754333',
     x: 'https://x.com/getOja_ng',
     instagram: 'https://www.instagram.com/getoja.ng/',
