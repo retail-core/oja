@@ -1,0 +1,355 @@
+---
+const lines = [
+  { name: 'Oud Royale Eau de Parfum', variant: '100ml', qty: 1, price: 45000 },
+  { name: 'Vanilla Body Mist', variant: '250ml', qty: 2, price: 9000 },
+];
+const delivery = 3500;
+const subtotal = lines.reduce((s, l) => s + l.qty * l.price, 0);
+const total = subtotal + delivery;
+const naira = (n: number) => `₦${n.toLocaleString('en-NG')}`;
+
+const sellers = ['Perfume', 'Fashion', 'Shoes', 'Jewellery', 'Hair', 'Skin care'];
+
+const points = [
+  {
+    title: 'Invoices in under a minute',
+    body: 'Pick items from your stock, add delivery, and send a clean invoice while the customer is still in your DMs.',
+  },
+  {
+    title: 'Receipts they can keep',
+    body: 'Once they pay, send a digital receipt as an image or PDF. No handwriting, no blurry screenshots of your notebook.',
+  },
+  {
+    title: 'One stock, online and in store',
+    body: 'Sell from your shop and your phone at the same time. Every order comes out of the same inventory, so you never sell what you don’t have.',
+  },
+];
+---
+
+<section class="section online" id="online" aria-labelledby="online-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="online-title" class="section-title">Selling on Instagram and WhatsApp? Look like a brand.</h2>
+      <p class="section-lede">
+        Send invoices and receipts that make customers trust you before they pay. Made for sellers
+        who run their business from their phone.
+      </p>
+      <ul class="online-sellers" aria-label="Built for sellers of">
+        {sellers.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+
+    <div class="online-grid">
+      <div class="online-visual" aria-hidden="true">
+        <div class="invoice">
+          <div class="inv-top">
+            <div>
+              <p class="inv-brand">Ayo’s Scents</p>
+              <p class="inv-muted">Lekki, Lagos</p>
+            </div>
+            <div class="inv-meta">
+              <p class="inv-doc">Invoice</p>
+              <p class="inv-muted">INV-0042, 11 Dec 2026</p>
+            </div>
+          </div>
+
+          <div class="inv-bill">
+            <p class="inv-muted">Billed to</p>
+            <p class="inv-strong">Kemi Adebayo</p>
+          </div>
+
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                lines.map((l) => (
+                  <tr>
+                    <td>
+                      <span class="inv-strong">{l.name}</span>
+                      <span class="inv-muted">
+                        {l.variant}, {naira(l.price)} each
+                      </span>
+                    </td>
+                    <td>{l.qty}</td>
+                    <td>{naira(l.qty * l.price)}</td>
+                  </tr>
+                ))
+              }
+              <tr class="inv-sub">
+                <td>Delivery to Ikoyi</td>
+                <td></td>
+                <td>{naira(delivery)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="inv-total">
+            <span>Total due</span>
+            <strong>{naira(total)}</strong>
+          </div>
+          <p class="inv-pay">Pay by bank transfer. Thank you for shopping with us.</p>
+        </div>
+
+        <div class="paid">
+          <span class="paid-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </span>
+          <span>
+            <strong>Paid, receipt sent</strong>
+            Kemi Adebayo, {naira(total)}
+          </span>
+        </div>
+      </div>
+
+      <ul class="online-points">
+        {
+          points.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .online {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+
+  .online-sellers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .online-sellers li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .online-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .online-points {
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .online-points h3 {
+    font-size: var(--text-lg);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .online-points p {
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+  }
+
+  .online-visual {
+    --unit: min(16px, calc((100vw - 2 * var(--gutter)) / 25));
+    position: relative;
+    padding: 3em 3em 4.5em;
+    border-radius: var(--radius-lg);
+    background: #eef3df;
+    font-size: var(--unit);
+  }
+
+  .invoice {
+    max-width: 28em;
+    margin-inline: auto;
+    padding: 2em;
+    border-radius: 0.75em;
+    background: #fff;
+    box-shadow: var(--shadow-device);
+    font-size: 0.875em;
+  }
+
+  .inv-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    padding-bottom: 1.4em;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inv-brand {
+    font-family: var(--font-display);
+    font-size: 1.45em;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .inv-meta {
+    text-align: right;
+  }
+
+  .inv-doc {
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .inv-muted {
+    display: block;
+    font-size: 0.9em;
+    color: var(--ink-faint);
+  }
+
+  .inv-strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .inv-bill {
+    margin: 1.4em 0;
+  }
+
+  .inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .inv-table th {
+    padding-bottom: 0.6em;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-align: left;
+    color: var(--ink-faint);
+  }
+
+  .inv-table th:nth-child(2),
+  .inv-table td:nth-child(2) {
+    width: 3em;
+    text-align: center;
+  }
+
+  .inv-table th:last-child,
+  .inv-table td:last-child {
+    text-align: right;
+  }
+
+  .inv-table td {
+    padding: 0.8em 0;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  .inv-sub td {
+    color: var(--ink-soft);
+  }
+
+  .inv-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 0.4em;
+    padding: 1em 1.1em;
+    border-radius: 0.6em;
+    background: #f0f4f1;
+  }
+
+  .inv-total strong {
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .inv-pay {
+    margin-top: 1em;
+    font-size: 0.85em;
+    color: var(--ink-faint);
+  }
+
+  .paid {
+    position: absolute;
+    right: 1.5em;
+    bottom: 1.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.8em 1.1em 0.8em 0.8em;
+    border-radius: 1em;
+    background: var(--ink);
+    color: var(--on-deep-soft);
+    font-size: 0.8125em;
+    line-height: 1.35;
+    box-shadow: var(--shadow-device);
+  }
+
+  .paid > span:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .paid strong {
+    color: #fff;
+  }
+
+  .paid-icon {
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+
+  .paid-icon svg {
+    width: 1.3em;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (max-width: 1000px) {
+    .online-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .online-visual {
+      padding: 1.25em;
+    }
+
+    .invoice {
+      padding: 1.4em;
+    }
+
+    .paid {
+      position: static;
+      margin-top: 1em;
+    }
+  }
+</style>
