@@ -1,0 +1,190 @@
+---
+import '@fontsource-variable/inter';
+
+interface Props {
+  width?: number;
+  animate?: boolean;
+  imageBase?: string;
+  class?: string;
+}
+const { width = 900, animate = true, imageBase = '/oja-inventory/', class: className = '' } = Astro.props;
+---
+<div
+  class={`oja-inv ${className}`}
+  style={`--oja-inv-width:${width}px`}
+  role="img"
+  aria-label="Oja Products screen: stock drops after a sale, a low-stock notification arrives, and the stock history shows every change"
+  data-step="3"
+  data-phase="final"
+  data-animate={animate ? 'true' : 'false'}
+>
+<div class="i-stage"><div class="i-phonecol"><div class="i-device"><div class="i-frame"></div><div class="i-btn i-b1"></div><div class="i-btn i-b2"></div><div class="i-btn i-b3"></div><div class="i-btn i-b4"></div>
+<div class="i-screen">
+<div class="i-head"><span>Products</span><svg class="i-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+<div class="i-chips"><span class="i-chip i-all">All</span><span class="i-chip i-low">Low stock <b>3</b><span class="i-tap i-tap-low"></span></span><span class="i-chip">Out of stock <b>1</b></span><span class="i-chip">Missing cost <b>9</b></span></div>
+<div class="i-list i-list-all"><div class="i-row"><span class="i-img"><img src={`${imageBase}peak-evaporated-150g.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Peak Full Cream Evaporated Milk Tin</span><em>150g</em></span><b>₦1,300</b></span><span class="i-l2"><span class="i-pk"><span class="i-pk4">4 tins</span><span class="i-pk3 i-amb">3 tins</span></span><span class="i-cat">Groceries</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}hollandia-1l.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Hollandia Yoghurt Drink Sweetened</span><em>1L</em></span><b>₦2,800</b></span><span class="i-l2"><span class="">1 carton, 4 packs</span><span class="i-cat">Drinks</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}bnc-400ml.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>BNC Mosquito Spray</span><em>400ml</em></span><b>₦2,500</b></span><span class="i-l2"><span class="i-amb">2 cans</span><span class="i-cat">Household</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}fanta-50cl.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Fanta Orange PET</span><em>50cl</em></span><b>₦500</b></span><span class="i-l2"><span class="">2 crates, 6 bottles</span><span class="i-cat">Drinks</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}viva-plus.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Viva Plus Detergent Powder</span><em>170g</em></span><b>₦500</b></span><span class="i-l2"><span class="i-red">Out of stock</span><span class="i-cat">Household</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}eva-75cl.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Eva Premium Table Water</span><em>75cl</em></span><b>₦300</b></span><span class="i-l2"><span class="">Not counted</span><span class="i-amb">No cost</span><span class="i-cat">Drinks</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}cadbury-3in1.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Cadbury Hot Chocolate 3-in-1</span><em>30g</em></span><b>₦250</b></span><span class="i-l2"><span class="">4 boxes, 10 sachets</span><span class="i-cat">Groceries</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}oralb-prohealth-93g.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Oral-B Pro-Health Toothpaste</span><em>93g</em></span><b>₦1,800</b></span><span class="i-l2"><span class="i-amb">1 tube</span><span class="i-cat">Personal care</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div></div>
+<div class="i-list i-list-low"><div class="i-row"><span class="i-img"><img src={`${imageBase}peak-evaporated-150g.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Peak Full Cream Evaporated Milk Tin</span><em>150g</em></span><b>₦1,300</b></span><span class="i-l2"><span class="i-amb">3 tins</span><span class="i-cat">Groceries</span><span class="i-dots"><i></i><i></i><i></i><span class="i-tap i-tap-dots"></span></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}bnc-400ml.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>BNC Mosquito Spray</span><em>400ml</em></span><b>₦2,500</b></span><span class="i-l2"><span class="i-amb">2 cans</span><span class="i-cat">Household</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div><div class="i-row"><span class="i-img"><img src={`${imageBase}oralb-prohealth-93g.webp`} alt="" loading="lazy" decoding="async"></span><span class="i-rb"><span class="i-l1"><span class="i-nm"><span>Oral-B Pro-Health Toothpaste</span><em>93g</em></span><b>₦1,800</b></span><span class="i-l2"><span class="i-amb">1 tube</span><span class="i-cat">Personal care</span><span class="i-dots"><i></i><i></i><i></i></span></span></span></div></div>
+<div class="i-fab"><svg class="i-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+<div class="i-nav"><div class="i-navi"><svg class="i-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><span>POS</span></div><div class="i-navi on"><svg class="i-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Products</span></div><div class="i-navi"><svg class="i-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14l-3-1.5-3 1.5-2-1-2 1-3-1.5L4 19V5zM8 10h8M8 14h5"/></svg><span>Sales</span></div><div class="i-navi"><svg class="i-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>More</span></div></div>
+<div class="i-scrim"></div>
+<div class="i-sheet"><div class="i-handle"></div>
+<div class="i-sh"><span class="i-img i-shimg"><img src={`${imageBase}peak-evaporated-150g.webp`} alt=""></span><span><span class="i-nm"><span>Peak Full Cream Evaporated Milk Tin</span><em>150g</em></span><small>3 tins</small></span></div>
+<div class="i-sitems"><div class="i-si"><svg class="i-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 4.5l1.5-1v5M3.5 14a1.5 1.5 0 0 1 3 0c0 1.5-3 2.5-3 4h3"/></svg><span><b>Count stock</b><small>Record what's on the shelf</small></span></div><div class="i-si"><svg class="i-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8" r="1.2"/></svg><span><b>Units &amp; prices</b><small>How you buy and sell it</small></span></div><div class="i-si"><svg class="i-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><ellipse cx="15" cy="14" rx="6" ry="2.5"/><path d="M9 14v3c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-3"/></svg><span><b>Add cost price</b><small>So your profit is accurate</small></span></div><div class="i-si one"><svg class="i-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 11h6M9 15h6"/></svg><span><b>Stock history</b></span><span class="i-tap i-tap-hist"></span></div><div class="i-si one"><svg class="i-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9.5 6a17 17 0 0 1-3 3.6M6.6 6.6C4.6 7.9 3.2 10 2.5 12c1 1.5 4.5 6 9.5 6 1.6 0 3-.4 4.3-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span><b>Deactivate</b></span></div><div class="i-sdiv"></div><div class="i-si one i-del"><svg class="i-sic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span><b>Delete</b></span></div></div>
+</div>
+<div class="i-island"></div>
+</div></div></div><div class="i-notifcol"><div class="i-card i-notif"><div class="i-nh"><span class="i-ntile"><svg class="i-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+<path d="M56.0626 124.762C66.029 118.248 76.4343 112.314 86.8154 106.394C91.4078 103.776 95.9955 101.161 100.538 98.4984C104.243 96.3269 107.935 94.0573 111.642 91.7796C122.988 84.8083 134.469 77.7554 146.853 73.1605C169.846 64.6299 191.095 80.5532 210.069 91.5525L269.57 126.418L327.191 159.061C329.337 160.304 331.616 161.57 333.965 162.874C346.067 169.592 360.02 177.336 367.134 188.255C371.061 194.386 373.533 201.335 374.36 208.569C375.457 218.302 375.025 235.883 375.016 246.023L374.883 311.219L375.023 374.988C375.059 387.601 375.743 405.654 373.588 417.583C370.88 432.576 359.92 442.863 347.287 450.341C346.085 451.052 344.878 451.765 343.667 452.482C328.518 461.45 312.727 470.799 297.49 479.528C296.433 480.134 295.099 480.909 293.583 481.79C286.708 485.788 276.083 491.967 270.51 494.353C270.322 494.433 270.139 494.509 269.963 494.581C269.698 494.689 269.446 494.786 269.209 494.873C269.495 492.623 275.12 483.48 277.034 481.146C281.234 476.021 283.339 449.592 281.852 444.558C283.031 442.282 282.634 409.779 282.349 386.482C282.222 376.13 282.118 367.595 282.184 364.338C282.662 340.74 282.602 315.279 282.544 290.837C282.53 285.2 282.517 279.617 282.51 274.123C282.301 267.579 281.555 261.039 279.949 254.7C279.528 253.04 279.015 251.453 278.419 249.931C271.404 232.031 252.848 223.282 237 214.126C220.838 204.754 204.583 195.542 188.24 186.489C161.135 171.248 133.783 154.571 106.764 138.894C106.727 138.864 106.689 138.835 106.651 138.806C98.6222 132.579 82.5535 125.464 72.1456 124.654C70.1693 124.5 67.8405 124.776 65.5122 125.052C61.9338 125.476 58.3565 125.9 56.0626 124.762Z" fill="#E5FF54"/>
+<path d="M277.474 0.321045C299.995 -2.05613 313.042 9.20112 331.516 19.7827L395.905 57.3391L448.458 87.2527C502.429 118.402 498.296 121.122 497.987 182.205L497.645 247.064L497.967 306.238C498.09 363.131 496.981 364.048 448.806 391.874L412.52 412.829C411.63 413.249 410.753 413.677 409.877 414.111C408.806 413.148 409.528 386.931 409.528 383.738C409.245 347.101 409.219 310.464 409.457 273.827C409.515 251.885 410.367 229.651 408.871 207.791C405.77 162.538 372.844 145.947 338.453 126.344L273.337 89.1798C252.61 77.2398 232.379 64.0831 211.301 52.6402C205.418 49.4455 200.189 46.2546 193.957 43.6163C199.077 41.4977 205.612 37.3804 210.515 34.5125L235.792 19.7846C248.961 12.0129 262.301 2.94967 277.474 0.321045Z" fill="#E5FF54"/>
+<path d="M203.004 87.3513C185.869 77.0255 167.031 65.6735 146.85 73.1605C134.467 77.7549 122.988 84.8086 111.642 91.7796C107.934 94.058 104.241 96.3275 100.535 98.4995C95.993 101.161 91.4066 103.776 86.8154 106.394C76.4343 112.314 66.029 118.248 56.0626 124.762C58.3565 125.9 61.9338 125.476 65.5122 125.052C67.8405 124.776 70.1693 124.5 72.1456 124.654C82.5535 125.464 98.6222 132.579 106.651 138.806C106.644 138.717 106.637 138.629 106.629 138.542C116.986 144.551 127.391 150.707 137.813 156.873C154.581 166.793 171.391 176.738 188.106 186.137C204.449 195.189 220.702 204.401 236.864 213.773C238.606 214.779 240.38 215.78 242.168 216.789C256.758 225.022 272.266 233.773 278.419 249.931C279.015 251.453 279.528 253.04 279.949 254.7C281.555 261.039 282.301 267.579 282.51 274.123C282.517 279.617 282.53 285.2 282.544 290.837C282.602 315.279 282.662 340.74 282.184 364.338C282.118 367.595 282.222 376.13 282.349 386.482C282.634 409.779 283.031 442.282 281.852 444.558C283.339 449.592 281.234 476.021 277.034 481.146C275.12 483.48 269.495 492.623 269.209 494.873C269.446 494.786 269.698 494.689 269.963 494.581C270.139 494.509 270.322 494.433 270.51 494.353C276.083 491.967 286.708 485.788 293.583 481.79C295.098 480.909 296.431 480.134 297.487 479.529C312.725 470.8 328.517 461.451 343.667 452.482C344.877 451.766 346.082 451.052 347.283 450.342C359.916 442.863 370.876 432.575 373.584 417.583C375.361 407.743 375.207 393.736 375.079 382.053C375.052 379.572 375.026 377.196 375.02 374.987L374.879 311.218L375.012 246.023C375.014 244.012 375.032 241.708 375.052 239.231C375.133 229.219 375.236 216.373 374.357 208.57C373.53 201.336 371.056 194.386 367.129 188.255C360.016 177.337 346.066 169.592 333.965 162.874C331.615 161.569 329.335 160.303 327.188 159.06L269.567 126.417L210.065 91.5533C207.745 90.2084 205.391 88.7898 203.004 87.3513Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E5FF54"/>
+<path d="M269.209 494.873C269.495 492.623 275.12 483.48 277.034 481.146C281.234 476.021 283.339 449.592 281.852 444.558C283.031 442.282 282.634 409.779 282.349 386.482C282.222 376.13 282.118 367.595 282.184 364.338C282.662 340.74 282.602 315.279 282.544 290.837C282.53 285.2 282.517 279.617 282.51 274.123C282.301 267.579 281.555 261.039 279.949 254.7C279.528 253.04 279.015 251.453 278.419 249.931C278.957 251.345 279.424 252.815 279.812 254.346C281.419 260.685 282.167 267.225 282.376 273.769C282.411 303.08 282.637 334.945 282.049 363.986C281.834 374.578 283.419 440.912 281.716 444.204L271.332 437.895C245.508 423.462 220.37 407.875 194.435 393.287C179.994 385.217 165.609 377.049 151.283 368.779C101.3 339.958 106.61 335.959 106.642 280.358L106.831 180.987C106.787 168.365 107.645 151.06 106.651 138.806C98.6222 132.579 82.5535 125.464 72.1456 124.654C70.1693 124.5 67.8405 124.776 65.5122 125.052C61.9338 125.476 58.3565 125.9 56.0626 124.762C19.8518 143.887 13.81 152.623 13.8247 194.433C13.8344 221.895 14.4996 250.489 14.4493 277.94L14.0338 340.596C14.0479 356.852 12.4114 376.355 19.9548 391.017C27.3881 405.467 43.9354 413.44 57.4831 421.268L101.373 446.329L173.176 488.716C186.594 496.511 204.585 508.459 219.877 511.419C232.365 513.842 249.934 508.412 260.062 500.269C262.385 499.205 266.859 496.305 269.207 494.874C269.444 494.788 269.697 494.689 269.963 494.581C269.698 494.689 269.446 494.786 269.209 494.873Z" fill="#E5FF54"/>
+</svg></span><span>Oja</span><span class="i-ndot">·</span><span>now</span></div>
+<div class="i-nb"><div><p class="i-nt">Running low: Peak Evaporated Milk Tin</p><p class="i-nx">3 tins left. Time to restock.</p></div><span class="i-nimg"><img src={`${imageBase}peak-evaporated-150g.webp`} alt=""></span></div></div></div><div class="i-histcol"><div class="i-card i-hist"><div class="i-hh"><span class="i-hthumb"><img src={`${imageBase}peak-evaporated-150g.webp`} alt=""></span><div><p class="i-hn">Peak Full Cream Evaporated Milk Tin <em>150g</em></p><p class="i-hs">3 tins on shelf</p></div></div>
+<p class="i-hl">Stock history</p><div class="i-tl"><div class="i-hi"><span class="i-hb neu">3</span><div><p class="i-ht"><span class="i-hr neu">Recount</span><b>Set to 3 tins</b></p><p class="i-hm">Today, 9:10</p></div></div><div class="i-hi"><span class="i-hb neg">−1</span><div><p class="i-ht"><span class="i-hr neg">Damaged</span><b>−1 tin</b></p><p class="i-hm">Wed</p></div></div><div class="i-hi"><span class="i-hb pos">+24</span><div><p class="i-ht"><span class="i-hr pos">Restock</span><b>+24 tins</b></p><p class="i-hm">Mon, 30 Nov</p></div></div><div class="i-hi"><span class="i-hb neu">12</span><div><p class="i-ht"><span class="i-hr neu">Opening stock</span><b>12 tins</b></p><p class="i-hm">1 Nov</p></div></div></div></div></div></div>
+</div>
+
+<style is:global>
+
+.i-device{position:relative;width:100%;max-width:var(--i-w,100%);aspect-ratio:419/885;container-type:inline-size;margin:0 auto}
+.i-device>.i-frame{position:absolute;inset:0;border-radius:15.752cqw;background:#0E0E10;box-shadow:inset 0 0 0 1.5px #4A4A50,0 1.5px 0 1px #2E2E33,0 9.547cqw 19.093cqw -5.728cqw rgba(0,0,0,0.45)}
+.i-screen{left:3.461cqw;top:3.461cqw;width:93.079cqw;height:204.296cqw;border-radius:12.649cqw}
+.i-btn{position:absolute;width:0.716cqw;border-radius:0.477cqw;background:#2C2C30}
+.i-b1{left:-0.597cqw;top:27.924cqw;height:6.444cqw}.i-b2{left:-0.597cqw;top:39.141cqw;height:12.172cqw}.i-b3{left:-0.597cqw;top:53.938cqw;height:12.172cqw}.i-b4{right:-0.597cqw;top:42.721cqw;height:18.616cqw}
+
+.i-screen{position:absolute;overflow:hidden;background:#F3F4F6;container-type:inline-size;font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
+.i-head{position:absolute;left:1.667cqw;right:1.667cqw;top:13.333cqw;height:10.513cqw;border:1px solid #D1D5DB;background:#FFFFFF;border-radius:256.154cqw;display:flex;align-items:center;justify-content:space-between;padding:0 4.615cqw 0 4.872cqw;font-size:4.103cqw;font-weight:600;letter-spacing:-0.01em}
+.i-hic{width:4.872cqw;height:4.872cqw}
+.i-chips{position:absolute;left:2.051cqw;right:2.051cqw;top:27.436cqw;display:flex;gap:1.538cqw;white-space:nowrap}
+.i-chip{position:relative;height:8.205cqw;padding:0 2.821cqw;border-radius:256.154cqw;border:1px solid #D1D5DB;background:#FFFFFF;display:inline-flex;align-items:center;gap:1.282cqw;font-size:2.949cqw;transition:background-color 220ms ease,border-color 220ms ease,color 220ms ease}
+.i-chip b{font-weight:500;color:#B45309}
+.i-all{background:#E1F2EE;border-color:#007461;color:#007461;padding:0 3.333cqw}
+.i-list{position:absolute;left:1.026cqw;right:1.026cqw;top:39.744cqw;display:flex;flex-direction:column;gap:0.513cqw;transition:opacity 320ms ease,transform 420ms cubic-bezier(.2,.8,.2,1)}
+.i-list-low{opacity:0;transform:translateY(2.051cqw)}
+.i-row{height:21.026cqw;background:#FFFFFF;border-radius:1.282cqw;display:flex;align-items:center;padding:0 2.051cqw 0 2.051cqw;gap:3.077cqw}
+.i-img{width:13.333cqw;height:13.333cqw;border-radius:2.308cqw;background:#EEF0F2;border:1px solid #E2E4E8;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.i-img img{max-width:84%;max-height:84%;object-fit:contain}
+.i-rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2.308cqw}
+.i-l1{display:flex;align-items:baseline;gap:2.051cqw}
+.i-nm{display:flex;align-items:baseline;gap:1.538cqw;min-width:0;flex:1;font-size:3.282cqw}
+.i-nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.i-nm em{font-style:normal;color:#52525B;font-size:3.077cqw;white-space:nowrap}
+.i-l1 b{font-size:3.333cqw;font-weight:600;white-space:nowrap}
+.i-l2{display:flex;align-items:center;gap:2.051cqw;font-size:3.077cqw;color:#52525B;white-space:nowrap}
+.i-amb{color:#B45309}.i-red{color:#B91C1C}
+.i-pk{display:inline-grid}.i-pk>span{grid-area:1/1;transition:opacity 260ms ease}
+.i-pk3{opacity:0}
+.i-cat{height:4.103cqw;padding:0 2.051cqw;border-radius:256.154cqw;background:#E5E7EB;font-size:2.692cqw;line-height:4.103cqw;color:#52525B}
+.i-dots{position:relative;margin-left:auto;display:flex;gap:0.641cqw;padding:1.538cqw 1.026cqw}
+.i-dots i{width:1.026cqw;height:1.026cqw;border-radius:256.154cqw;background:#18181B}
+.i-fab{position:absolute;right:3.333cqw;top:186.41cqw;width:14.615cqw;height:14.615cqw;border-radius:256.154cqw;background:#007461;color:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 1.538cqw 4.103cqw rgba(0,116,97,0.35)}
+.i-fi{width:5.641cqw;height:5.641cqw}
+.i-nav{position:absolute;left:1.667cqw;right:1.667cqw;top:202.051cqw;height:16.154cqw;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:6.154cqw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+.i-navi{display:flex;flex-direction:column;align-items:center;gap:1.026cqw;color:#52525B;font-size:2.692cqw}
+.i-navi.on{color:#18181B;font-weight:500}
+.i-ni{width:5.385cqw;height:5.385cqw}
+.i-scrim{position:absolute;inset:0;background:#000000;opacity:0;transition:opacity 300ms ease;pointer-events:none}
+.i-sheet{position:absolute;left:0;right:0;bottom:0;height:119.231cqw;background:#FFFFFF;border-radius:7.692cqw 7.692cqw 0 0;transform:translateY(102%);transition:transform 460ms cubic-bezier(.2,.8,.2,1)}
+.i-handle{position:absolute;top:2.564cqw;left:50%;width:9.487cqw;height:1.026cqw;margin-left:-4.744cqw;border-radius:1.026cqw;background:#D1D5DB}
+.i-sh{position:absolute;left:5.641cqw;right:5.641cqw;top:7.179cqw;height:12.821cqw;display:flex;align-items:center;gap:3.333cqw;border-bottom:1px solid #E5E7EB;padding-bottom:2.564cqw;box-sizing:content-box}
+.i-shimg{width:10.256cqw;height:10.256cqw}
+.i-sh>span:last-child{min-width:0;flex:1;display:flex;flex-direction:column;gap:0.769cqw}
+.i-sh small{font-size:2.949cqw;color:#52525B}
+.i-sitems{position:absolute;left:0;right:0;top:24.103cqw}
+.i-si{position:relative;height:16.923cqw;display:flex;align-items:center;gap:5.128cqw;padding:0 5.641cqw 0 5.897cqw}
+.i-si.one{height:14.872cqw}
+.i-sic{width:5.641cqw;height:5.641cqw;color:#3F3F46;flex-shrink:0}
+.i-si span{display:flex;flex-direction:column;gap:0.769cqw}
+.i-si b{font-size:3.59cqw;font-weight:400}
+.i-si small{font-size:3.077cqw;color:#52525B}
+.i-sdiv{margin:0 5.641cqw;border-top:1px solid #E5E7EB}
+.i-del .i-sic{color:#B91C1C}
+.i-island{position:absolute;top:2.821cqw;left:50%;width:31.282cqw;height:8.974cqw;margin-left:-15.641cqw;border-radius:256.154cqw;background:#000000}
+.i-tap{position:absolute;left:50%;top:50%;width:9.231cqw;height:9.231cqw;margin:-4.615cqw 0 0 -4.615cqw;border-radius:256.154cqw;background:rgba(24,24,27,0.18);box-shadow:0 0 0 2px rgba(255,255,255,0.9);opacity:0;pointer-events:none}
+.i-si .i-tap{left:30%}
+
+.oja-inv{position:relative;width:100%;max-width:var(--oja-inv-width,900px);margin:0 auto;container-type:inline-size;container-name:ojainv;font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
+.oja-inv *{box-sizing:border-box}
+.oja-inv p{margin:0}
+.i-stage{position:relative;width:100%;aspect-ratio:900/930}
+.i-phonecol{position:absolute;left:16.6667%;top:9.6774%;width:42.2222%}
+.i-notifcol{position:absolute;left:5.5556%;top:1.0753%;width:46%;z-index:3}
+.i-histcol{position:absolute;left:57.2%;top:31%;width:40.6%;z-index:3}
+@container ojainv (max-width: 639px){
+.i-stage{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center}
+.i-phonecol,.i-notifcol,.i-histcol{position:relative;left:auto;top:auto}
+.i-notifcol{width:92%;margin-bottom:-6%;order:-1}
+.i-phonecol{width:70%}
+.i-histcol{width:92%;margin-top:-3%}
+}
+.i-card{--c:calc(100cqw / 360);container-type:inline-size;background:#FFFFFF;border-radius:calc(var(--c) * 22);box-shadow:0 calc(var(--c) * 12) calc(var(--c) * 32) rgba(16,24,40,0.14),0 calc(var(--c) * 2) calc(var(--c) * 6) rgba(16,24,40,0.06),0 0 0 1px rgba(229,231,235,0.9);transition:opacity 420ms ease,transform 560ms cubic-bezier(.2,.8,.2,1)}
+.i-notifcol,.i-histcol{container-type:inline-size}
+.i-notif{padding:calc(var(--c) * 13) calc(var(--c) * 14) calc(var(--c) * 14) calc(var(--c) * 16)}
+.i-nh{display:flex;align-items:center;gap:calc(var(--c) * 6);font-size:calc(var(--c) * 11.5);color:#52525B}
+.i-ntile{width:calc(var(--c) * 17);height:calc(var(--c) * 17);border-radius:calc(var(--c) * 5);background:#01493B;display:flex;align-items:center;justify-content:center}
+.i-mark{width:calc(var(--c) * 11);height:calc(var(--c) * 11)}
+.i-nh span:nth-child(2){color:#18181B;font-weight:500}
+.i-nb{margin-top:calc(var(--c) * 8);display:flex;gap:calc(var(--c) * 12);align-items:center}
+.i-nb>div{flex:1;min-width:0}
+.i-nt{font-size:calc(var(--c) * 13.5);font-weight:600;line-height:1.3}
+.i-nx{margin-top:calc(var(--c) * 3) !important;font-size:calc(var(--c) * 12.5);color:#52525B}
+.i-nimg{width:calc(var(--c) * 42);height:calc(var(--c) * 42);border-radius:calc(var(--c) * 9);background:#EEF0F2;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.i-nimg img,.i-hthumb img{max-width:84%;max-height:84%;object-fit:contain}
+.i-hist{padding:calc(var(--c) * 20) calc(var(--c) * 20) calc(var(--c) * 22)}
+.i-hh{display:flex;gap:calc(var(--c) * 12);align-items:center;padding-bottom:calc(var(--c) * 16);border-bottom:1px solid #E5E7EB}
+.i-hthumb{width:calc(var(--c) * 46);height:calc(var(--c) * 46);border-radius:calc(var(--c) * 10);background:#EEF0F2;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.i-hn{font-size:calc(var(--c) * 14);font-weight:600;line-height:1.3}
+.i-hn em{font-style:normal;font-weight:400;color:#52525B;font-size:calc(var(--c) * 13)}
+.i-hs{margin-top:calc(var(--c) * 3) !important;font-size:calc(var(--c) * 12.5);color:#B45309;font-weight:500}
+.i-hl{margin-top:calc(var(--c) * 14) !important;font-size:calc(var(--c) * 12);color:#52525B}
+.i-tl{margin-top:calc(var(--c) * 12);display:flex;flex-direction:column;gap:calc(var(--c) * 16);position:relative}
+.i-tl::before{content:"";position:absolute;left:calc(var(--c) * 15);top:calc(var(--c) * 16);bottom:calc(var(--c) * 16);width:1.5px;background:#E5E7EB}
+.i-hi{position:relative;display:flex;gap:calc(var(--c) * 13);align-items:flex-start}
+.i-hb{position:relative;z-index:1;width:calc(var(--c) * 31);height:calc(var(--c) * 31);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:calc(var(--c) * 11.5);font-weight:600;flex-shrink:0;font-variant-numeric:tabular-nums;border:2px solid #FFFFFF;box-sizing:content-box;margin:-2px}
+.i-hb.neu{background:#F3F4F6;color:#18181B}.i-hb.neg{background:#FEE2E2;color:#B91C1C}.i-hb.pos{background:#E1F2EE;color:#007461}
+.i-ht{display:flex;align-items:center;gap:calc(var(--c) * 8);font-size:calc(var(--c) * 13.5);padding-top:calc(var(--c) * 2)}
+.i-ht b{font-weight:600}
+.i-hr{height:calc(var(--c) * 19);padding:0 calc(var(--c) * 8);border-radius:999px;font-size:calc(var(--c) * 11);line-height:calc(var(--c) * 19);font-weight:500}
+.i-hr.neu{background:#F3F4F6;color:#52525B}.i-hr.neg{background:#FEE2E2;color:#B91C1C}.i-hr.pos{background:#E1F2EE;color:#007461}
+.i-hm{margin-top:calc(var(--c) * 4) !important;font-size:calc(var(--c) * 11.5);color:#52525B}
+@keyframes iTap{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+.oja-inv[data-phase="0"] .i-pk3,.oja-inv[data-phase="1"] .i-pk3{opacity:0}
+.oja-inv[data-phase="2"] .i-pk4,.oja-inv[data-phase="3"] .i-pk4,.oja-inv[data-phase="4"] .i-pk4,.oja-inv[data-phase="5"] .i-pk4,.oja-inv[data-phase="6"] .i-pk4,.oja-inv[data-phase="7"] .i-pk4,.oja-inv[data-phase="8"] .i-pk4,.oja-inv[data-phase="9"] .i-pk4,.oja-inv[data-phase="final"] .i-pk4{opacity:0}
+.oja-inv[data-phase="2"] .i-pk3,.oja-inv[data-phase="3"] .i-pk3,.oja-inv[data-phase="4"] .i-pk3,.oja-inv[data-phase="5"] .i-pk3,.oja-inv[data-phase="6"] .i-pk3,.oja-inv[data-phase="7"] .i-pk3,.oja-inv[data-phase="8"] .i-pk3,.oja-inv[data-phase="9"] .i-pk3,.oja-inv[data-phase="final"] .i-pk3{opacity:1}
+.oja-inv[data-phase="0"] .i-pk4,.oja-inv[data-phase="1"] .i-pk4{opacity:1}
+.oja-inv[data-phase="0"] .i-notif,.oja-inv[data-phase="1"] .i-notif,.oja-inv[data-phase="2"] .i-notif{opacity:0;transform:translateY(calc(var(--c) * -22)) scale(0.98)}
+.oja-inv[data-phase="0"] .i-hist,.oja-inv[data-phase="1"] .i-hist,.oja-inv[data-phase="2"] .i-hist,.oja-inv[data-phase="3"] .i-hist,.oja-inv[data-phase="4"] .i-hist,.oja-inv[data-phase="5"] .i-hist,.oja-inv[data-phase="6"] .i-hist,.oja-inv[data-phase="7"] .i-hist,.oja-inv[data-phase="8"] .i-hist{opacity:0;transform:translateX(calc(var(--c) * 24)) scale(0.98)}
+.oja-inv[data-phase="5"] .i-all,.oja-inv[data-phase="6"] .i-all,.oja-inv[data-phase="7"] .i-all,.oja-inv[data-phase="8"] .i-all,.oja-inv[data-phase="9"] .i-all,.oja-inv[data-phase="final"] .i-all{background:#FFFFFF;border-color:#D1D5DB;color:#18181B}
+.oja-inv[data-phase="5"] .i-low,.oja-inv[data-phase="6"] .i-low,.oja-inv[data-phase="7"] .i-low,.oja-inv[data-phase="8"] .i-low,.oja-inv[data-phase="9"] .i-low,.oja-inv[data-phase="final"] .i-low{background:#E1F2EE;border-color:#007461;color:#007461}
+.oja-inv[data-phase="5"] .i-list-all,.oja-inv[data-phase="6"] .i-list-all,.oja-inv[data-phase="7"] .i-list-all,.oja-inv[data-phase="8"] .i-list-all,.oja-inv[data-phase="9"] .i-list-all,.oja-inv[data-phase="final"] .i-list-all{opacity:0;transform:translateY(-2.05cqw)}
+.oja-inv[data-phase="5"] .i-list-low,.oja-inv[data-phase="6"] .i-list-low,.oja-inv[data-phase="7"] .i-list-low,.oja-inv[data-phase="8"] .i-list-low,.oja-inv[data-phase="9"] .i-list-low,.oja-inv[data-phase="final"] .i-list-low{opacity:1;transform:translateY(0)}
+.oja-inv[data-phase="7"] .i-scrim,.oja-inv[data-phase="8"] .i-scrim{opacity:.54}
+.oja-inv[data-phase="7"] .i-sheet,.oja-inv[data-phase="8"] .i-sheet{transform:translateY(0)}
+.oja-inv[data-phase="4"] .i-tap-low{animation:iTap 420ms ease-out forwards}
+.oja-inv[data-phase="6"] .i-tap-dots{animation:iTap 420ms ease-out forwards}
+.oja-inv[data-phase="8"] .i-tap-hist{animation:iTap 420ms ease-out forwards}
+</style>
+
+<script>
+  const PHASES: [number, number][] = [[1, 1000], [2, 1300], [3, 1500], [4, 420], [5, 1100], [6, 420], [7, 1000], [8, 420], [9, 1200]];
+  const stepOf = (p: number) => (p <= 2 ? 1 : p <= 5 ? 2 : 3);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.oja-inv').forEach((el) => {
+    if (el.dataset.animate !== 'true' || reduce || el.dataset.ready) return;
+    el.dataset.ready = 'true';
+    el.dataset.phase = '0';
+    el.dataset.step = '1';
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      let at = 300;
+      PHASES.forEach(([p, ms]) => {
+        window.setTimeout(() => {
+          el.dataset.phase = String(p);
+          el.dataset.step = String(stepOf(p));
+        }, at);
+        at += ms;
+      });
+      window.setTimeout(() => { el.dataset.phase = 'final'; el.dataset.step = '3'; }, at);
+    }, { threshold: 0.35 });
+    io.observe(el);
+  });
+</script>
