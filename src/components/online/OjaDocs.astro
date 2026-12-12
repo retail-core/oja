@@ -1,0 +1,127 @@
+---
+import '@fontsource-variable/inter';
+
+interface Props {
+  width?: number;
+  animate?: boolean;
+  class?: string;
+}
+const { width = 900, animate = true, class: className = '' } = Astro.props;
+---
+<div
+  class={`oja-docs ${className}`}
+  style={`--oja-docs-width:${width}px`}
+  role="img"
+  aria-label="Oja invoice and receipt for Ayo's Scents: Adora's invoice for ₦20,300 awaiting payment, and her receipt for ₦20,300 paid in full by bank transfer, with the shop's brand colour switching between plum, brown and green"
+  data-brand="1"
+  data-animate={animate ? 'true' : 'false'}
+>
+<div class="d-stage"><div class="d-col d-c-rec"><div class="d-doc d-rec"><div class="d-top"><span class="d-logo"><svg class="d-mk" viewBox="0 0 40 48" fill="currentColor" aria-hidden="true"><rect x="12" y="1.5" width="16" height="6" rx="1"/><rect x="15" y="9" width="10" height="4" rx="0.6"/><rect x="4.6" y="15.6" width="30.8" height="30.8" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 37.5c5-2.6 9.5 1.6 23 -1v3.6a3 3 0 0 1-3 3H11.5a3 3 0 0 1-3-3z"/><path d="M19.6 36.5c-.2-5 .2-9.6 1.4-14.2l.9.2c-1 4.6-1.4 9-1.2 14z"/><path d="M20.2 33c-4-1.6-7.2-4.4-8.6-8.6 3.8 1.2 6.8 4.4 8.6 8.6z"/><path d="M20.8 31.6c3.2-2.6 6.8-4 10-4-2.2 3-5.8 4.4-10 4z"/><path d="M20.4 28.6c-2.4-2.8-3.2-6.4-2.4-10 2.4 2.8 3 6.4 2.4 10z"/><path d="M21.4 26.4c.8-3 2.8-5.6 5.6-6.8-.4 3-2.4 5.6-5.6 6.8z"/></svg></span><span>Ayo&#39;s Scents</span></div>
+<p class="d-hi">Thank you, Adora.<br><span>Here&#39;s your receipt.</span></p>
+<p class="d-amt">₦20,300</p>
+<p class="d-st"><i class="d-paid"><svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></i>Paid in full</p>
+<div class="d-hr"></div>
+<div class="d-meta"><div><p class="d-lab">Receipt</p><p>000012</p></div><div><p class="d-lab">Date</p><p>12 Dec 2026</p></div><div><p class="d-lab">Paid via</p><p>Bank transfer</p></div></div>
+<div class="d-hr"></div>
+<div class="d-items"><div class="d-it"><div><p>24K Pure Pink Perfume</p><small>1 × ₦10,000</small></div><b>₦10,000</b></div><div class="d-it"><div><p>Tesori d'Oriente Eau de Parfum 100ml</p><small>1 × ₦5,000</small></div><b>₦5,000</b></div><div class="d-it"><div><p>Nivea Rich Nourishing Body Lotion 400ml</p><small>1 × ₦2,800</small></div><b>₦2,800</b></div></div>
+<div class="d-hr"></div>
+<div class="d-tot"><div><span>Subtotal</span><b>₦17,800</b></div><div><span>Delivery</span><b>₦2,500</b></div><div class="d-due"><span>Total paid</span><b>₦20,300</b></div></div>
+<div class="d-fade"></div>
+</div></div><div class="d-col d-c-inv"><div class="d-doc d-inv"><div class="d-top"><span class="d-logo"><svg class="d-mk" viewBox="0 0 40 48" fill="currentColor" aria-hidden="true"><rect x="12" y="1.5" width="16" height="6" rx="1"/><rect x="15" y="9" width="10" height="4" rx="0.6"/><rect x="4.6" y="15.6" width="30.8" height="30.8" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 37.5c5-2.6 9.5 1.6 23 -1v3.6a3 3 0 0 1-3 3H11.5a3 3 0 0 1-3-3z"/><path d="M19.6 36.5c-.2-5 .2-9.6 1.4-14.2l.9.2c-1 4.6-1.4 9-1.2 14z"/><path d="M20.2 33c-4-1.6-7.2-4.4-8.6-8.6 3.8 1.2 6.8 4.4 8.6 8.6z"/><path d="M20.8 31.6c3.2-2.6 6.8-4 10-4-2.2 3-5.8 4.4-10 4z"/><path d="M20.4 28.6c-2.4-2.8-3.2-6.4-2.4-10 2.4 2.8 3 6.4 2.4 10z"/><path d="M21.4 26.4c.8-3 2.8-5.6 5.6-6.8-.4 3-2.4 5.6-5.6 6.8z"/></svg></span><span>Ayo&#39;s Scents</span></div>
+<p class="d-hi">Hi Adora,<br><span>here&#39;s your invoice.</span></p>
+<p class="d-amt">₦20,300</p>
+<p class="d-st"><i class="d-ring"></i>Awaiting payment</p>
+<div class="d-pay"><p class="d-lab">Pay to</p><p class="d-acct">9632 833 838</p><p class="d-bank">Ayo Bankole · GTBank</p><div class="d-pdiv"></div><p class="d-ref">Use <b>INV-0012</b> as your transfer reference.</p></div>
+<div class="d-hr"></div>
+<div class="d-meta"><div><p class="d-lab">Invoice</p><p>INV-0012</p></div><div><p class="d-lab">Issued</p><p>11 Dec 2026</p></div><div><p class="d-lab">Items</p><p>3</p></div></div>
+<div class="d-hr"></div>
+<div class="d-items"><div class="d-it"><div><p>24K Pure Pink Perfume</p><small>1 × ₦10,000</small></div><b>₦10,000</b></div><div class="d-it"><div><p>Tesori d'Oriente Eau de Parfum 100ml</p><small>1 × ₦5,000</small></div><b>₦5,000</b></div><div class="d-it"><div><p>Nivea Rich Nourishing Body Lotion 400ml</p><small>1 × ₦2,800</small></div><b>₦2,800</b></div></div>
+<div class="d-hr"></div>
+<div class="d-tot"><div><span>Subtotal</span><b>₦17,800</b></div><div><span>Delivery</span><b>₦2,500</b></div><div class="d-due"><span>Amount due</span><b>₦20,300</b></div></div>
+<p class="d-thx">Thank you for choosing Ayo&#39;s Scents.</p>
+<p class="d-name">Ayo&#39;s Scents</p>
+<div class="d-foot"><span>0813 011 9931 · Lagos</span><span>Powered by <b>Oja</b></span></div>
+</div></div><div class="d-col d-c-pick"><div class="d-pick"><p>Brand colour</p><div class="d-sw"><span class="s1" style="background:#5B2A4E"></span><span class="s2" style="background:#7A5A12"></span><span class="s3" style="background:#1F5C4A"></span></div></div></div></div>
+</div>
+
+<style is:global>
+
+.oja-docs{--brand:#5B2A4E;position:relative;width:100%;max-width:var(--oja-docs-width,900px);margin:0 auto;container-type:inline-size;container-name:ojadocs;font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
+.oja-docs[data-brand="2"]{--brand:#7A5A12}
+.oja-docs[data-brand="3"]{--brand:#1F5C4A}
+.oja-docs *{box-sizing:border-box}
+.oja-docs p{margin:0}
+.d-stage{position:relative;width:100%;aspect-ratio:900/1050}
+.d-col{position:absolute;container-type:inline-size}
+.d-c-inv{left:12%;top:0;width:46%;z-index:2}
+.d-c-rec{left:56.5%;top:8.5cqw;width:41%;z-index:1}
+.d-c-pick{left:0;top:16cqw;width:14.8%;z-index:3}
+@container ojadocs (max-width: 639px){
+.d-stage{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:4cqw}
+.d-col{position:relative;left:auto;top:auto;width:92%}
+.d-c-pick{order:-1;width:56%}
+.d-c-inv{order:0}
+.d-c-rec{order:1;margin-top:-2cqw}
+}
+.d-doc{--c:calc(100cqw / 370);position:relative;background:#FAF9F6;border-radius:calc(var(--c) * 6);padding:calc(var(--c) * 30) calc(var(--c) * 28) 0;box-shadow:0 1px 2px rgba(16,24,40,0.05),0 calc(var(--c) * 10) calc(var(--c) * 24) rgba(16,24,40,0.07),0 calc(var(--c) * 34) calc(var(--c) * 64) rgba(16,24,40,0.10);overflow:hidden}
+.d-rec{height:calc(var(--c) * 700)}
+.d-top{display:flex;align-items:center;gap:calc(var(--c) * 10);font-size:calc(var(--c) * 14);font-weight:600}
+.d-logo{width:calc(var(--c) * 30);height:calc(var(--c) * 36);color:var(--brand);display:flex;align-items:center;justify-content:center;transition:color 400ms ease}
+.d-mk{width:100%;height:100%}
+.d-hi{margin-top:calc(var(--c) * 38) !important;font-size:calc(var(--c) * 22);line-height:1.2;letter-spacing:-0.01em}
+.d-hi span{color:#6B6B6B}
+.d-amt{margin-top:calc(var(--c) * 16) !important;font-size:calc(var(--c) * 40);line-height:1.05;letter-spacing:-0.025em;font-variant-numeric:tabular-nums}
+.d-st{margin-top:calc(var(--c) * 10) !important;display:flex;align-items:center;gap:calc(var(--c) * 7);font-size:calc(var(--c) * 12.5);color:#52525B}
+.d-ring{width:calc(var(--c) * 11);height:calc(var(--c) * 11);border-radius:999px;border:1.5px solid #18181B}
+.d-paid{width:calc(var(--c) * 13);height:calc(var(--c) * 13);border-radius:999px;background:#18181B;display:flex;align-items:center;justify-content:center}
+.d-paid svg{width:calc(var(--c) * 9);height:calc(var(--c) * 9)}
+.d-pay{margin-top:calc(var(--c) * 22);background:#EFEDE7;border-radius:calc(var(--c) * 14);padding:calc(var(--c) * 16) calc(var(--c) * 16) calc(var(--c) * 15)}
+.d-lab{font-size:calc(var(--c) * 9.5);letter-spacing:0.09em;text-transform:uppercase;color:#6B6B6B}
+.d-acct{margin-top:calc(var(--c) * 8) !important;font-size:calc(var(--c) * 20);letter-spacing:0.02em;font-variant-numeric:tabular-nums}
+.d-bank{margin-top:calc(var(--c) * 4) !important;font-size:calc(var(--c) * 12);color:#3F3F46}
+.d-pdiv{height:1px;background:#DCD9D1;margin:calc(var(--c) * 14) 0 calc(var(--c) * 12)}
+.d-ref{font-size:calc(var(--c) * 12);color:#52525B}
+.d-ref b{color:#18181B;font-weight:600}
+.d-hr{height:1px;background:#E7E4DD;margin:calc(var(--c) * 22) 0}
+.d-meta{display:grid;grid-template-columns:1.1fr 1fr 0.8fr;gap:calc(var(--c) * 10)}
+.d-meta p:last-child{margin-top:calc(var(--c) * 7) !important;font-size:calc(var(--c) * 12.5)}
+.d-items{display:flex;flex-direction:column;gap:calc(var(--c) * 17)}
+.d-it{display:flex;justify-content:space-between;align-items:center;gap:calc(var(--c) * 14)}
+.d-it p{font-size:calc(var(--c) * 12.5);line-height:1.35}
+.d-it small{display:block;margin-top:calc(var(--c) * 3);font-size:calc(var(--c) * 11.5);color:#6B6B6B;font-variant-numeric:tabular-nums}
+.d-it b{font-size:calc(var(--c) * 13);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.d-tot{display:flex;flex-direction:column;gap:calc(var(--c) * 11)}
+.d-tot div{display:flex;justify-content:space-between;font-size:calc(var(--c) * 13);color:#52525B}
+.d-tot b{font-weight:400;color:#18181B;font-variant-numeric:tabular-nums}
+.d-tot .d-due{margin-top:calc(var(--c) * 9);font-size:calc(var(--c) * 14.5);font-weight:600;color:#18181B}
+.d-tot .d-due b{font-weight:600}
+.d-thx{margin-top:calc(var(--c) * 44) !important;font-size:calc(var(--c) * 12);color:#6B6B6B}
+.d-name{margin-top:calc(var(--c) * 2) !important;font-size:calc(var(--c) * 52);line-height:1.02;font-weight:600;letter-spacing:-0.035em;color:var(--brand);white-space:nowrap;transition:color 400ms ease}
+.d-foot{margin:calc(var(--c) * 10) calc(var(--c) * -28) 0;border-top:1px solid #E7E4DD;padding:calc(var(--c) * 12) calc(var(--c) * 28) calc(var(--c) * 14);display:flex;justify-content:space-between;font-size:calc(var(--c) * 10);color:#6B6B6B}
+.d-foot b{color:#18181B;font-weight:600}
+.d-fade{position:absolute;left:0;right:0;bottom:0;height:calc(var(--c) * 80);background:linear-gradient(180deg,rgba(250,249,246,0) 0%,#FAF9F6 90%)}
+.d-pick{--c:calc(100cqw / 170);background:#FFFFFF;border:1px solid #E5E7EB;border-radius:calc(var(--c) * 16);padding:calc(var(--c) * 13) calc(var(--c) * 14) calc(var(--c) * 14);box-shadow:0 1px 2px rgba(16,24,40,0.05),0 calc(var(--c) * 10) calc(var(--c) * 26) rgba(16,24,40,0.12)}
+.d-pick p{font-size:calc(var(--c) * 11);color:#52525B}
+.d-sw{margin-top:calc(var(--c) * 10);display:flex;gap:calc(var(--c) * 12)}
+.d-sw span{width:calc(var(--c) * 26);height:calc(var(--c) * 26);border-radius:999px;box-shadow:0 0 0 0 #FFFFFF,0 0 0 0 #18181B;transition:box-shadow 300ms ease}
+.oja-docs[data-brand="1"] .s1,.oja-docs[data-brand="2"] .s2,.oja-docs[data-brand="3"] .s3{box-shadow:0 0 0 calc(var(--c) * 2.5) #FFFFFF,0 0 0 calc(var(--c) * 4.5) #18181B}
+
+</style>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.oja-docs').forEach((el) => {
+    if (el.dataset.animate !== 'true' || reduce || el.dataset.ready) return;
+    el.dataset.ready = 'true';
+    let timer: number | undefined;
+    const next = () => {
+      const b = Number(el.dataset.brand || '1');
+      el.dataset.brand = String((b % 3) + 1);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && timer === undefined) timer = window.setInterval(next, 2600);
+      else if (!entry.isIntersecting && timer !== undefined) { clearInterval(timer); timer = undefined; }
+    }, { threshold: 0.2 });
+    io.observe(el);
+  });
+</script>

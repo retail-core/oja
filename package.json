@@ -1,0 +1,16 @@
+{
+  "name": "oja-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "astro": "^7.5.0"
+  }
+}

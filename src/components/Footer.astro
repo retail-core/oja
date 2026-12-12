@@ -1,0 +1,147 @@
+---
+import OjaMark from '../assets/oja-mark.svg';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: 'Product',
+    links: site.nav.map((item) => ({ label: item.label, href: item.href })),
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'Talk to us on WhatsApp', href: site.links.whatsapp, external: true },
+      { label: 'Email us', href: `mailto:${site.links.email}` },
+      { label: 'Privacy policy', href: '/privacy' },
+      { label: 'Terms of use', href: '/terms' },
+    ],
+  },
+  {
+    title: 'Follow',
+    links: [
+      { label: 'Instagram', href: site.links.instagram, external: true },
+      { label: 'X', href: site.links.x, external: true },
+      { label: 'Facebook', href: site.links.facebook, external: true },
+    ],
+  },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="brand" aria-label="Oja home">
+          <OjaMark class="brand-mark" aria-hidden="true" />
+          <span class="brand-name">Oja</span>
+        </a>
+        <p>Point of sale, inventory and profit tracking for African shops.</p>
+      </div>
+
+      {
+        columns.map((col) => (
+          <nav class="footer-col" aria-label={col.title}>
+            <p class="footer-title">{col.title}</p>
+            <ul>
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    {...('external' in link && link.external ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <p class="footer-bottom">© {year} {site.company}. Made in Nigeria.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-8) var(--space-6);
+    background: var(--deep);
+    color: var(--on-deep-soft);
+    font-size: var(--text-sm);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: var(--space-7);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--lime);
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: auto;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .footer-brand p {
+    max-width: 18rem;
+    margin-top: var(--space-4);
+  }
+
+  .footer-title {
+    margin-bottom: var(--space-3);
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .footer-col ul {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-col a {
+    transition: color 160ms var(--ease-out);
+  }
+
+  .footer-col a:hover {
+    color: #fff;
+  }
+
+  .footer :focus-visible {
+    outline-color: var(--lime);
+  }
+
+  .footer-bottom {
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  @media (max-width: 900px) {
+    .footer-top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

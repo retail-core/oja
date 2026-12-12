@@ -1,0 +1,140 @@
+---
+import OjaBusyCounter from './OjaBusyCounter.astro';
+
+const steps = [
+  {
+    title: 'Scan item after item',
+    body: 'The camera stays open. Every scan goes straight into the cart, and scanning the same item again adds one more.',
+  },
+  {
+    title: 'Type the price you agreed',
+    body: 'Customer pricing you down? Enter the final amount. Oja records the discount, so your profit stays accurate.',
+  },
+  {
+    title: 'Print and serve the next customer',
+    body: 'The receipt prints on your Bluetooth thermal printer, or goes to your customer as a digital receipt.',
+  },
+];
+---
+
+<section class="section pos" aria-labelledby="pos-title">
+  <div class="container pos-grid">
+    <div class="pos-visual">
+      <OjaBusyCounter width={720} />
+    </div>
+
+    <div class="pos-copy">
+      <h2 id="pos-title" class="section-title">A checkout built for a busy counter.</h2>
+      <p class="section-lede">
+        Five customers waiting, one of you. Scan, agree the price, print, next.
+      </p>
+
+      <ol class="pos-steps">
+        {
+          steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pos {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+  }
+
+  .pos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .pos-steps {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .pos-steps li {
+    position: relative;
+    padding-left: 3.25rem;
+    counter-increment: step;
+    transition: opacity 300ms var(--ease-out);
+  }
+
+  .pos-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--text-sm);
+    color: var(--green);
+    transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out), border-color 300ms var(--ease-out);
+  }
+
+  .pos-steps h3 {
+    font-size: var(--text-lg);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .pos-steps p {
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+  }
+
+  .pos:has(.oja-pos:not([data-phase='final'])) .pos-steps li {
+    opacity: 0.4;
+  }
+
+  .pos:has(.oja-pos[data-step='1']:not([data-phase='final'])) .pos-steps li:nth-child(1),
+  .pos:has(.oja-pos[data-step='2']:not([data-phase='final'])) .pos-steps li:nth-child(2),
+  .pos:has(.oja-pos[data-step='3']:not([data-phase='final'])) .pos-steps li:nth-child(3) {
+    opacity: 1;
+  }
+
+  .pos:has(.oja-pos[data-step='1']) .pos-steps li:nth-child(1)::before,
+  .pos:has(.oja-pos[data-step='2']) .pos-steps li:nth-child(2)::before,
+  .pos:has(.oja-pos[data-step='3']) .pos-steps li:nth-child(3)::before,
+  .pos:has(.oja-pos[data-phase='final']) .pos-steps li::before {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+  }
+
+  @container ojapos (max-width: 639px) {
+    .pos-visual :global(.p-phonecol) {
+      width: 72cqw;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .pos-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .pos-copy {
+      order: -1;
+    }
+  }
+</style>

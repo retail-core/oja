@@ -1,0 +1,106 @@
+---
+import '@fontsource-variable/inter';
+
+interface Props {
+  width?: number;
+  class?: string;
+}
+const { width = 900, class: className = '' } = Astro.props;
+---
+<div
+  class={`oja-money ${className}`}
+  style={`--oja-money-width:${width}px`}
+  role="img"
+  aria-label="Oja Analytics for the month: gross profit ₦141,532 on revenue of ₦499,450 from 54 sales; net profit ₦110,432, a 22.1% margin, after ₦31,100 of expenses led by rent, fuel and bad debt; top sellers Hollandia Yoghurt, Peak Evaporated Milk and Amstel Malta."
+>
+<div class="m-stage">
+<div class="m-col m-c1"><div class="m-card m-rev">
+<div class="m-seg"><span>Today</span><span>Week</span><span class="on">Month</span><span>Year</span></div>
+<div class="m-two"><div><p class="m-lb">Gross Profit</p><p class="m-big">₦141,532</p></div><div><p class="m-lb">Revenue</p><p class="m-big">₦499,450</p></div></div>
+<div class="m-div"></div>
+<p class="m-foot">54 sales • ₦9,249 average</p>
+</div></div>
+<div class="m-col m-c2"><div class="m-card m-net">
+<div class="m-nh"><p class="m-lb">Net profit</p><svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></div>
+<p class="m-big">₦110,432</p>
+<span class="m-pill"><i></i>22.1% margin · Profitable</span>
+<p class="m-sub">Gross profit − total expenses</p>
+<div class="m-div"></div>
+<div class="m-tot"><span>Total expenses</span><b>₦31,100</b></div>
+<p class="m-bx">Biggest expenses</p>
+<div class="m-ers"><div class="m-er"><span>Rent</span><b>₦13,000</b><em>42%</em></div><div class="m-er"><span>Fuel &amp; generator</span><b>₦11,000</b><em>35%</em></div><div class="m-er"><span>Bad debt</span><b>₦4,100</b><em>13%</em></div></div>
+<p class="m-view">View full expense report <svg class="m-cr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></p>
+</div></div>
+<div class="m-col m-c3"><div class="m-card m-top">
+<p class="m-tt">Top Selling Products</p>
+<div class="m-chips"><span class="on">Revenue</span><span>Profit</span></div>
+<div class="m-trs"><div class="m-tr"><div class="m-tl"><span><span>Hollandia Yoghurt Drink Sweetened</span><em>1L</em></span><i>x20</i></div><div class="m-bar"><span class="g" style="width:100%"></span></div><p>₦56,000</p></div><div class="m-tr"><div class="m-tl"><span><span>Peak Full Cream Evaporated Milk Tin</span><em>150g</em></span><i>x18</i></div><div class="m-bar"><span class="" style="width:42%"></span></div><p>₦23,400</p></div><div class="m-tr"><div class="m-tl"><span><span>Amstel Malta Can</span><em>33cl</em></span><i>x22</i></div><div class="m-bar"><span class="" style="width:28%"></span></div><p>₦15,400</p></div></div>
+</div></div>
+</div>
+</div>
+
+<style is:global>
+
+.oja-money{position:relative;width:100%;max-width:var(--oja-money-width,900px);margin:0 auto;container-type:inline-size;container-name:ojamoney;font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
+.oja-money *{box-sizing:border-box}
+.oja-money p{margin:0}
+
+.m-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;align-items:start}
+.m-col{position:relative;container-type:inline-size}
+.m-c1{grid-column:2;grid-row:1}
+.m-c2{grid-column:1;grid-row:1 / span 2;margin-top:9cqw}
+.m-c3{grid-column:2;grid-row:2}
+@container ojamoney (max-width: 639px){
+.m-stage{display:flex;flex-direction:column;align-items:center;padding:2cqw 0 4cqw}
+.m-col{width:94%}
+.m-c1,.m-c2,.m-c3{grid-column:auto;grid-row:auto}
+.m-c2,.m-c3{margin-top:3cqw}
+}
+
+
+
+.m-card{--c:calc(100cqw / 360);background:#FFFFFF;border:1px solid #E5E7EB;border-radius:calc(var(--c) * 21);box-shadow:0 1px 2px rgba(16,24,40,0.04),0 calc(var(--c) * 6) calc(var(--c) * 14) rgba(16,24,40,0.05),0 calc(var(--c) * 22) calc(var(--c) * 44) rgba(16,24,40,0.08)}
+.m-c2 .m-card{box-shadow:0 1px 2px rgba(16,24,40,0.05),0 calc(var(--c) * 8) calc(var(--c) * 18) rgba(16,24,40,0.07),0 calc(var(--c) * 30) calc(var(--c) * 60) rgba(16,24,40,0.12)}
+.m-rev{padding:calc(var(--c) * 14) calc(var(--c) * 16) calc(var(--c) * 15)}
+.m-seg{height:calc(var(--c) * 30);border-radius:999px;background:#E5E7EB;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;padding:calc(var(--c) * 1.5)}
+.m-seg span{height:100%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--c) * 10.3);color:#52525B;border-radius:999px}
+.m-seg span.on{background:#FFFFFF;color:#18181B;box-shadow:0 0 0 1px #D1D5DB}
+.m-two{margin-top:calc(var(--c) * 17);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--c) * 8)}
+.m-lb{font-size:calc(var(--c) * 10);color:#52525B}
+.m-big{margin-top:calc(var(--c) * 4) !important;font-size:calc(var(--c) * 19.5);font-weight:700;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;line-height:1.15}
+.m-div{height:1px;background:#E5E7EB;margin:calc(var(--c) * 15) 0 calc(var(--c) * 13)}
+.m-foot{font-size:calc(var(--c) * 10);color:#52525B}
+.m-net{padding:calc(var(--c) * 17) calc(var(--c) * 16) calc(var(--c) * 20)}
+.m-nh{display:flex;justify-content:space-between;align-items:center}
+.m-chev{width:calc(var(--c) * 15);height:calc(var(--c) * 15);color:#3F3F46}
+.m-net .m-big{font-size:calc(var(--c) * 20);margin-top:calc(var(--c) * 5) !important}
+.m-pill{margin-top:calc(var(--c) * 9);display:inline-flex;align-items:center;gap:calc(var(--c) * 8);height:calc(var(--c) * 16.5);padding:0 calc(var(--c) * 10) 0 calc(var(--c) * 9);border-radius:999px;background:#E1F2EE;color:#007461;font-size:calc(var(--c) * 9.6);font-weight:500}
+.m-pill i{width:calc(var(--c) * 5);height:calc(var(--c) * 5);border-radius:999px;background:#007461}
+.m-sub{margin-top:calc(var(--c) * 9) !important;font-size:calc(var(--c) * 9.8);color:#52525B}
+.m-net .m-div{margin:calc(var(--c) * 15) 0 calc(var(--c) * 14)}
+.m-tot{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--c) * 10.4);color:#52525B}
+.m-tot b{font-size:calc(var(--c) * 11.6);font-weight:600;color:#18181B;font-variant-numeric:tabular-nums}
+.m-bx{margin-top:calc(var(--c) * 15) !important;font-size:calc(var(--c) * 9.2);color:#52525B}
+.m-ers{margin-top:calc(var(--c) * 11);display:flex;flex-direction:column;gap:calc(var(--c) * 11)}
+.m-er{display:grid;grid-template-columns:1fr auto calc(var(--c) * 40);align-items:center;font-size:calc(var(--c) * 11)}
+.m-er b{font-size:calc(var(--c) * 10.5);font-weight:600;font-variant-numeric:tabular-nums}
+.m-er em{font-style:normal;text-align:right;font-size:calc(var(--c) * 10.3);color:#52525B;font-variant-numeric:tabular-nums}
+.m-view{margin-top:calc(var(--c) * 17) !important;display:flex;align-items:center;gap:calc(var(--c) * 5);font-size:calc(var(--c) * 10.5);color:#52525B}
+.m-cr{width:calc(var(--c) * 12);height:calc(var(--c) * 12)}
+.m-top{padding:calc(var(--c) * 17) calc(var(--c) * 16) calc(var(--c) * 18)}
+.m-tt{font-size:calc(var(--c) * 10.5);color:#52525B}
+.m-chips{margin-top:calc(var(--c) * 13);display:flex;gap:calc(var(--c) * 8)}
+.m-chips span{height:calc(var(--c) * 18);padding:0 calc(var(--c) * 12);border-radius:999px;border:1px solid #D1D5DB;display:flex;align-items:center;font-size:calc(var(--c) * 9.6);color:#52525B}
+.m-chips span.on{color:#007461}
+.m-trs{margin-top:calc(var(--c) * 15);display:flex;flex-direction:column;gap:calc(var(--c) * 16)}
+.m-tl{display:flex;justify-content:space-between;align-items:baseline;gap:calc(var(--c) * 8)}
+.m-tl>span{display:flex;align-items:baseline;gap:calc(var(--c) * 6);min-width:0;font-size:calc(var(--c) * 11)}
+.m-tl>span span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.m-tl em{font-style:normal;color:#52525B;font-size:calc(var(--c) * 10.3);white-space:nowrap}
+.m-tl i{font-style:normal;font-size:calc(var(--c) * 10);color:#52525B;font-variant-numeric:tabular-nums}
+.m-bar{margin-top:calc(var(--c) * 7);height:calc(var(--c) * 3.6);border-radius:999px;background:#E5E7EB;overflow:hidden}
+.m-bar span{display:block;height:100%;border-radius:999px;background:#B4B6BC}
+.m-bar span.g{background:#4F9C8A}
+.m-trs p{margin-top:calc(var(--c) * 7) !important;font-size:calc(var(--c) * 10);color:#52525B;font-variant-numeric:tabular-nums}
+
+</style>

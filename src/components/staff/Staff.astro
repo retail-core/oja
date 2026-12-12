@@ -1,0 +1,93 @@
+---
+import OjaStaff from './OjaStaff.astro';
+
+const points = [
+  {
+    title: 'One tap, or switch by switch',
+    body: 'Pick Sales only or Full access, or turn on just what each person needs: discounts, credit, products, stock loss, invoices.',
+  },
+  {
+    title: 'Selling always works',
+    body: 'Every staff member can sell, check stock and share receipts. Everything else is your call.',
+  },
+  {
+    title: 'Change it any time',
+    body: 'Take a permission away or remove someone from your phone, in a few taps.',
+  },
+];
+---
+
+<section class="section staff" aria-labelledby="staff-title">
+  <div class="container staff-grid">
+    <div class="staff-visual">
+      <OjaStaff width={760} />
+    </div>
+
+    <div class="staff-copy">
+      <h2 id="staff-title" class="section-title">Let your staff sell. Keep the books to yourself.</h2>
+      <p class="section-lede">
+        Give each person exactly the access they need, and nothing more.
+      </p>
+
+      <ul class="staff-points">
+        {
+          points.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .staff-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .staff-points {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+    padding: 0;
+    list-style: none;
+  }
+
+  .staff-points li {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .staff-points li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .staff-points h3 {
+    font-size: var(--text-lg);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .staff-points p {
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 1000px) {
+    .staff-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .staff-copy {
+      order: -1;
+    }
+  }
+</style>

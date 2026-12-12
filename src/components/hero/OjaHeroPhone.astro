@@ -1,0 +1,207 @@
+---
+/**
+ * Oja hero phone: animated checkout flow, built in HTML/CSS so it stays sharp at any size.
+ * Usage: <OjaHeroPhone />  or  <OjaHeroPhone width={320} animate={false} />
+ * Product images live in /public/oja-hero/ (change imageBase if you move them).
+ * Uses the Inter font if your site loads it; falls back to the system font.
+ */
+
+import '@fontsource-variable/inter';
+
+interface Props {
+  width?: number;
+  animate?: boolean;
+  imageBase?: string;
+  class?: string;
+}
+const { width = 360, animate = true, imageBase = '/oja-hero/', class: className = '' } = Astro.props;
+const base = imageBase;
+---
+<div class={`oja-hero-phone ${className}`} style={`--oja-phone-width:${width}px`} data-animate={animate ? 'true' : 'false'}>
+<div class="o-device" role="img" aria-label="Oja app: adding products to the cart, placing the order, and seeing it on the Sales screen" data-step="10" data-oja-phone><div class="o-frame"></div><div class="o-btn o-b1"></div><div class="o-btn o-b2"></div><div class="o-btn o-b3"></div><div class="o-btn o-b4"></div>
+<div class="o-screen" aria-hidden="true">
+<div class="o-pos">
+<div class="o-head"><span>Point of Sale</span><span class="o-hicons"><svg class="o-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M17 8v8"/></svg><svg class="o-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
+<div class="o-chips"><span class="o-chip on">All</span><span class="o-chip">Categories<svg class="o-cc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><span class="o-chip">Drinks</span><span class="o-chip">Personal hygiene</span><span class="o-chip">Snacks</span></div>
+<div class="o-grid"><div class="o-tile"><div class="o-img"><img src={`${base}eva-75cl.webp`} alt="" decoding="async"></div><p class="o-name">Eva Premium Table Water Bottle</p><p class="o-price">₦500 <em>75cl</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}egg.webp`} alt="" decoding="async"></div><p class="o-name">Egg</p><p class="o-price">₦250</p></div><div class="o-tile"><div class="o-img"><img src={`${base}nova-125g.webp`} alt="" decoding="async"></div><p class="o-name">Mamuda Nova Perfumed Jelly</p><p class="o-price">₦600 <em>125g</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}viva-plus.webp`} alt="" decoding="async"></div><p class="o-name">Viva Plus Detergent Powder</p><p class="o-price">₦500 <em>170g</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}fanta-50cl.webp`} alt="" decoding="async"></div><p class="o-name">Fanta Orange Flavored Drink PET</p><p class="o-price">₦600 <em>50cl</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}oralb-strongteeth-35g.webp`} alt="" decoding="async"></div><p class="o-name">Oral-B Strong Teeth Family Size Toothpaste</p><p class="o-price">₦16,000 <em>35g</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}hollandia-1l.webp`} alt="" decoding="async"><span class="o-tap o-tap-b"></span></div><p class="o-name">Hollandia Yoghurt Drink Sweetened</p><p class="o-price">₦1,300 <em>1L</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}oralb-prohealth-93g.webp`} alt="" decoding="async"><span class="o-tap o-tap-a"></span></div><p class="o-name">Oral-B Pro Health Family Size Toothpaste</p><p class="o-price">₦2,000 <em>93g</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}bnc-400ml.webp`} alt="" decoding="async"></div><p class="o-name">BNC Mosquito Spray</p><p class="o-price">₦2,500 <em>400ml</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}fab-vanilla.webp`} alt="" decoding="async"><span class="o-tap o-tap-f"></span></div><p class="o-name">Parle Hide & Seek Fab Vanilla</p><p class="o-price">₦500 <em>100g</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}sprite-35cl.webp`} alt="" decoding="async"></div><p class="o-name">Sprite Lemon Lime Drink</p><p class="o-price">₦300 <em>35cl</em></p></div><div class="o-tile"><div class="o-img"><img src={`${base}cadbury-3in1.webp`} alt="" decoding="async"></div><p class="o-name">Cadbury Hot Chocolate 3in1</p><p class="o-price">₦250 <em>30g</em></p></div></div>
+<div class="o-bar"><div class="o-amt"><div class="o-stack"><b class="o-v1">₦2,000</b><b class="o-v2">₦3,300</b><b class="o-v3">₦3,800</b><b class="o-v4">₦4,300</b><b class="o-v5">₦4,800</b></div><div class="o-stack"><small class="o-v1">1 item</small><small class="o-v2">2 items</small><small class="o-v3">3 items</small><small class="o-v4">4 items</small><small class="o-v5">5 items</small></div></div><span class="o-charge">Charge<svg class="o-ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="o-tap o-tap-bar"></span></span></div>
+<div class="o-nav"><div class="o-navi on"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><span>POS</span></div><div class="o-navi"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Products</span></div><div class="o-navi"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14l-3-1.5-3 1.5-2-1-2 1-3-1.5L4 19V5zM8 10h8M8 14h5"/></svg><span>Sales</span><span class="o-tap o-tap-tab"></span></div><div class="o-navi"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>More</span></div></div>
+</div>
+<div class="o-scrim"></div>
+<div class="o-sheet o-cart">
+<div class="o-handle"></div>
+<div class="o-ch"><svg class="o-chi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14l-3-1.5-3 1.5-2-1-2 1-3-1.5L4 19V5zM8 10h8M8 14h5"/></svg><div><p class="o-chs">New Sale</p><p class="o-chn">#000000</p></div><svg class="o-chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+<div class="o-row" style="top: 26.410cqw"><img src={`${base}oralb-prohealth-93g.webp`} alt=""><div class="o-rt"><p><span>Oral-B Pro Health Family Size Toothpaste</span><em>93g</em></p><p class="o-rp">₦2,000</p></div><div class="o-step"><span><svg class="o-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span><b>1</b><span><svg class="o-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div></div><div class="o-row" style="top: 44.231cqw"><img src={`${base}hollandia-1l.webp`} alt=""><div class="o-rt"><p><span>Hollandia Yoghurt Drink Sweetened</span><em>1L</em></p><p class="o-rp">₦1,300</p></div><div class="o-step"><span><svg class="o-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span><b>1</b><span><svg class="o-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div></div><div class="o-row" style="top: 62.051cqw"><img src={`${base}fab-vanilla.webp`} alt=""><div class="o-rt"><p><span>Parle Hide &amp; Seek Fab Vanilla</span><em>100g</em></p><p class="o-rp">₦500</p></div><div class="o-step"><span><svg class="o-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span><b>3</b><span><svg class="o-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div></div>
+<div class="o-dash" style="top: 41.795cqw"></div><div class="o-dash" style="top: 59.744cqw"></div><div class="o-rule"></div>
+<div class="o-opts"><span class="o-tog"><i></i></span><span class="o-pr">Print receipt</span><span class="o-disc"><svg class="o-ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8-9-9z"/><circle cx="7.5" cy="8" r="1.2"/></svg>Add discount</span></div>
+<div class="o-seg"><span>Cash</span><span class="on">Transfer</span><span>Credit</span></div>
+<div class="o-acts"><span class="o-inv">Invoice</span><span class="o-place"><span>Place Order</span><b>₦4,800</b><span class="o-tap o-tap-place"></span></span></div>
+</div>
+<div class="o-sheet o-done"><div class="o-handle"></div><div class="o-ok"><svg class="o-oki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p>Sale recorded</p></div>
+<div class="o-sales">
+<div class="o-head"><span>Sales</span><span class="o-hicons"><svg class="o-hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
+<div class="o-sseg"><span class="on">Orders</span><span>Invoices <i>1</i></span></div>
+<p class="o-today">Today<svg class="o-tc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></p>
+<div class="o-sum"><div class="o-sumc"><p>Gross Profit</p><b>₦24,857</b></div><div class="o-sumc o-sumr"><p>Revenue</p><b>₦81,150</b></div><p class="o-miss">Profit counts 91% of sales. <strong>Add missing costs</strong></p><div class="o-sumline"></div><p class="o-sumf">Sales · 10 Orders<span><i></i>107%<svg class="o-sc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></p></div>
+<div class="o-tcard"><p class="o-tt">Today</p><p class="o-ts">10 Orders · ₦81,150</p><span>Report</span></div>
+<div class="o-list"><div class="o-srow o-first"><div><p class="o-sn">POS by Bisi Adeleke</p><p class="o-sd">Dec 11, 15:26</p></div><div class="o-sr"><b>₦4,800</b><span class="o-pill">Transfer</span></div></div><div class="o-srow"><div><p class="o-sn">POS by Bisi Adeleke</p><p class="o-sd">Dec 11, 15:22</p></div><div class="o-sr"><b>₦13,000</b><span class="o-pill">Transfer</span></div></div><div class="o-srow"><div><p class="o-sn">POS by Bisi Adeleke</p><p class="o-sd">Dec 11, 08:58</p></div><div class="o-sr"><b>₦23,500</b><span class="o-pill cash">Cash</span></div></div><div class="o-srow"><div><p class="o-sn">POS by Bisi Adeleke</p><p class="o-sd">Dec 11, 08:56</p></div><div class="o-sr"><b>₦5,000</b><span class="o-pill">Transfer</span></div></div><div class="o-srow"><div><p class="o-sn">POS by Bisi Adeleke</p><p class="o-sd">Dec 11, 08:44</p></div><div class="o-sr"><b>₦20,000</b><span class="o-pill">Transfer</span></div></div><div class="o-srow"><div><p class="o-sn">POS by Bisi Adeleke</p><p class="o-sd">Dec 11, 08:44</p></div><div class="o-sr"><b>₦1,350</b><span class="o-pill cash">Cash</span></div></div></div>
+<div class="o-nav"><div class="o-navi"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><span>POS</span></div><div class="o-navi"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Products</span></div><div class="o-navi on"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14l-3-1.5-3 1.5-2-1-2 1-3-1.5L4 19V5zM8 10h8M8 14h5"/></svg><span>Sales</span></div><div class="o-navi"><svg class="o-ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>More</span></div></div>
+</div>
+<div class="o-island"></div>
+</div></div>
+</div>
+
+<style is:global>
+
+.o-device{position:relative;width:100%;max-width:var(--oja-phone-width,85.919cqw);aspect-ratio:419/885;container-type:inline-size;margin:0 auto}
+.o-device>.o-frame{position:absolute;inset:0;border-radius:15.752cqw;background:#0E0E10;box-shadow:inset 0 0 0 1.5PX #4A4A50,0 1.5PX 0 1px #2E2E33,0 9.547cqw 19.093cqw -5.728cqw rgba(0,0,0,0.45)}
+.o-screen{left:3.461cqw;top:3.461cqw;width:93.079cqw;height:204.296cqw;border-radius:12.649cqw}
+.o-btn{position:absolute;width:0.716cqw;border-radius:0.477cqw;background:#2C2C30}
+.o-b1{left:-0.597cqw;top:27.924cqw;height:6.444cqw}.o-b2{left:-0.597cqw;top:39.141cqw;height:12.172cqw}.o-b3{left:-0.597cqw;top:53.938cqw;height:12.172cqw}.o-b4{right:-0.597cqw;top:42.721cqw;height:18.616cqw}
+
+.o-screen{position:absolute;overflow:hidden;background:#F3F4F6;container-type:inline-size;font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
+.o-screen p{margin:0}
+.o-pos,.o-sales{position:absolute;inset:0}
+.o-head{position:absolute;left:1.667cqw;right:1.667cqw;top:13.333cqw;height:10.513cqw;box-sizing:border-box;border:1px solid #D1D5DB;background:#FFFFFF;border-radius:256.154cqw;display:flex;align-items:center;justify-content:space-between;padding:0 4.615cqw 0 4.872cqw;font-size:4.103cqw;font-weight:600;letter-spacing:-0.01em}
+.o-hicons{display:flex;gap:6.923cqw;align-items:center}
+.o-hic{width:4.872cqw;height:4.872cqw}
+.o-chips{position:absolute;left:2.564cqw;top:27.436cqw;display:flex;gap:2.179cqw;white-space:nowrap}
+.o-chip{height:8.205cqw;box-sizing:border-box;padding:0 3.333cqw;border-radius:256.154cqw;border:1px solid #D1D5DB;background:#FFFFFF;display:inline-flex;align-items:center;gap:1.282cqw;font-size:2.949cqw;color:#18181B}
+.o-chip.on{background:#E1F2EE;border-color:#007461;color:#007461;padding:0 3.59cqw}
+.o-cc{width:3.077cqw;height:3.077cqw}
+.o-grid{position:absolute;left:1.667cqw;right:1.667cqw;top:38.462cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.564cqw;row-gap:6.154cqw}
+.o-tile{min-width:0}
+.o-img{position:relative;height:20.769cqw;border-radius:2.308cqw;background:#E5E7EB;border:1px solid #E2E4E8;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:visible}
+.o-img img{max-width:92%;height:100%;object-fit:contain;display:block}
+.o-name{margin-top:1.795cqw !important;font-size:2.821cqw;line-height:3.692cqw;height:7.385cqw;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.o-price{margin-top:0.769cqw !important;font-size:3.333cqw;font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+.o-price em{font-style:normal;font-weight:400;font-size:2.564cqw;color:#6B7280;margin-left:0.513cqw}
+.o-bar{position:absolute;left:1.667cqw;right:1.667cqw;top:185.128cqw;height:14.615cqw;border-radius:5.641cqw;background:#007461;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;padding:0 5.641cqw 0 4.103cqw;box-sizing:border-box;opacity:0;transform:translateY(4.615cqw);transition:transform 420ms cubic-bezier(.2,.8,.2,1),opacity 260ms ease}
+.o-amt{display:flex;flex-direction:column;gap:0.256cqw}
+.o-stack{display:grid}
+.o-stack>*{grid-area:1/1;opacity:0;transition:opacity 160ms ease}
+.o-amt b{font-size:4.872cqw;line-height:5.641cqw;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.o-amt small{font-size:2.564cqw;line-height:3.333cqw;font-weight:600;color:#D6F0EA}
+.o-charge{position:relative;display:flex;align-items:center;gap:1.795cqw;font-size:3.59cqw;font-weight:600}
+.o-ci{width:4.359cqw;height:4.359cqw}
+.o-nav{position:absolute;left:1.667cqw;right:1.667cqw;top:202.051cqw;height:16.154cqw;box-sizing:border-box;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:6.154cqw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+.o-navi{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.026cqw;color:#52525B;font-size:2.692cqw}
+.o-navi.on{color:#18181B;font-weight:500}
+.o-ni{width:5.385cqw;height:5.385cqw}
+.o-scrim{position:absolute;inset:0;background:#000000;opacity:0;transition:opacity 320ms ease;pointer-events:none}
+.o-sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFFFF;border-radius:7.692cqw 7.692cqw 0 0;transform:translateY(102%);transition:transform 460ms cubic-bezier(.2,.8,.2,1)}
+.o-cart{height:119.744cqw}
+.o-done{height:40.513cqw;display:flex;flex-direction:column;align-items:center}
+.o-handle{position:absolute;top:2.821cqw;left:50%;width:9.487cqw;height:1.026cqw;margin-left:-4.744cqw;border-radius:1.026cqw;background:#D1D5DB}
+.o-ch{position:absolute;left:4.615cqw;right:7.692cqw;top:10.256cqw;display:flex;align-items:center;gap:3.077cqw}
+.o-chi{width:5.641cqw;height:5.641cqw;color:#3F3F46}
+.o-chs{font-size:2.821cqw;color:#52525B}
+.o-chn{font-size:3.333cqw;font-weight:500}
+.o-chv{width:4.359cqw;height:4.359cqw;margin-left:auto;color:#3F3F46}
+.o-row{position:absolute;left:4.615cqw;right:4.103cqw;height:12.821cqw;display:flex;align-items:center}
+.o-row img{width:9.744cqw;height:9.744cqw;object-fit:contain;flex-shrink:0}
+.o-rt{width:51.282cqw;margin-left:4.103cqw;min-width:0}
+.o-rt p:first-child{display:flex;gap:2.051cqw;font-size:3.077cqw;font-weight:500;white-space:nowrap}
+.o-rt p:first-child span{overflow:hidden;text-overflow:ellipsis;max-width:42.308cqw}
+.o-rt em{font-style:normal;font-weight:400;color:#52525B;font-size:2.821cqw}
+.o-rp{margin-top:1.026cqw !important;font-size:2.949cqw;color:#52525B}
+.o-step{margin-left:auto;display:flex;align-items:center;gap:0}
+.o-step span{width:6.923cqw;height:6.923cqw;box-sizing:border-box;border:1px solid #3F3F46;border-radius:2.051cqw;display:flex;align-items:center;justify-content:center}
+.o-step b{width:5.897cqw;text-align:center;font-size:3.333cqw;font-weight:400}
+.o-si{width:3.59cqw;height:3.59cqw}
+.o-dash{position:absolute;left:4.615cqw;right:6.154cqw;border-top:1px dashed #D1D5DB}
+.o-rule{position:absolute;left:0;right:0;top:77.436cqw;border-top:1px solid #E5E7EB}
+.o-opts{position:absolute;left:3.846cqw;right:4.615cqw;top:81.538cqw;height:6.154cqw;display:flex;align-items:center;font-size:3.077cqw}
+.o-tog{width:10.256cqw;height:6.154cqw;border-radius:256.154cqw;background:#007461;position:relative;flex-shrink:0}
+.o-tog i{position:absolute;right:1.026cqw;top:0.769cqw;width:4.615cqw;height:4.615cqw;border-radius:256.154cqw;background:#FFFFFF}
+.o-pr{margin-left:2.821cqw}
+.o-disc{margin-left:auto;display:flex;align-items:center;gap:1.795cqw;color:#007461;font-size:3.205cqw}
+.o-ti{width:4.615cqw;height:4.615cqw}
+.o-seg{position:absolute;left:3.077cqw;right:3.077cqw;top:92.051cqw;height:8.974cqw;border-radius:256.154cqw;background:#E5E7EB;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding:0.256cqw;box-sizing:border-box}
+.o-seg span{height:100%;display:flex;align-items:center;justify-content:center;font-size:3.077cqw;color:#52525B;border-radius:256.154cqw}
+.o-seg span.on{background:#FFFFFF;color:#18181B;font-weight:500;box-shadow:0 0 0 1px #E5E7EB}
+.o-acts{position:absolute;left:3.077cqw;right:3.59cqw;top:104.615cqw;height:11.026cqw;display:flex;gap:2.051cqw}
+.o-inv{width:27.179cqw;border-radius:3.59cqw;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:3.333cqw;font-weight:600}
+.o-place{position:relative;flex:1;border-radius:3.59cqw;background:#007461;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;padding:0 5.128cqw;font-size:3.333cqw;font-weight:600}
+.o-place b{font-size:4.872cqw;font-weight:700;letter-spacing:-0.02em}
+.o-ok{margin-top:14.615cqw;width:10.769cqw;height:10.769cqw;border-radius:256.154cqw;background:#D6F0EA;color:#007461;display:flex;align-items:center;justify-content:center}
+.o-oki{width:5.128cqw;height:5.128cqw}
+.o-done p{margin-top:4.359cqw !important;font-size:4.103cqw;font-weight:600}
+.o-sales{background:#F3F4F6;opacity:0;transform:translateX(4.615cqw);transition:opacity 340ms ease,transform 460ms cubic-bezier(.2,.8,.2,1)}
+.o-sseg{position:absolute;left:2.821cqw;top:26.923cqw;height:9.744cqw;width:45.641cqw;box-sizing:border-box;padding:0.385cqw;border-radius:256.154cqw;background:#E5E7EB;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.o-sseg span{height:100%;display:flex;align-items:center;justify-content:center;font-size:3.077cqw;color:#52525B;border-radius:256.154cqw;gap:1.795cqw}
+.o-sseg span.on{background:#FFFFFF;color:#18181B;box-shadow:0 0.256cqw 0.769cqw rgba(0,0,0,0.12)}
+.o-sseg i{font-style:normal}
+.o-today{position:absolute;left:3.333cqw;top:41.026cqw;display:flex;align-items:center;gap:1.538cqw;font-size:3.718cqw;font-weight:500}
+.o-tc{width:3.333cqw;height:3.333cqw}
+.o-sum{position:absolute;left:1.667cqw;right:1.667cqw;top:48.718cqw;height:36.667cqw;box-sizing:border-box;background:#FFFFFF;border:1px solid #E5E7EB;border-radius:4.615cqw}
+.o-sumc{position:absolute;left:4.359cqw;top:4.359cqw}
+.o-sumr{left:48.205cqw}
+.o-sumc p{font-size:2.821cqw;color:#52525B}
+.o-sumc b{display:block;margin-top:1.026cqw;font-size:5.256cqw;font-weight:700;letter-spacing:-0.02em}
+.o-miss{position:absolute;left:4.359cqw;top:17.692cqw;font-size:2.692cqw;color:#52525B}
+.o-miss strong{color:#B45309;font-weight:600}
+.o-sumline{position:absolute;left:4.359cqw;right:4.103cqw;top:24.615cqw;border-top:1px solid #E5E7EB}
+.o-sumf{position:absolute;left:4.359cqw;right:4.103cqw;top:28.462cqw;display:flex;justify-content:space-between;align-items:center;font-size:2.821cqw;color:#52525B}
+.o-sumf span{display:flex;align-items:center;gap:1.282cqw;color:#007461}
+.o-sumf i{width:0;height:0;border-left:1.538cqw solid transparent;border-right:1.538cqw solid transparent;border-bottom:1.795cqw solid #007461;margin-right:1.026cqw}
+.o-sc{width:3.846cqw;height:3.846cqw;color:#3F3F46;margin-left:1.538cqw}
+.o-tcard{position:absolute;left:1.667cqw;right:1.667cqw;top:89.744cqw;height:20cqw;box-sizing:border-box;background:#FFFFFF;border:1px solid #E5E7EB;border-bottom-color:#D1D5DB;border-radius:4.615cqw 4.615cqw 0 0}
+.o-tt{position:absolute;left:3.846cqw;top:5.128cqw;font-size:3.718cqw;font-weight:500}
+.o-ts{position:absolute;left:3.846cqw;top:10.769cqw;font-size:2.949cqw;color:#52525B}
+.o-tcard span{position:absolute;right:3.846cqw;top:7.949cqw;font-size:2.949cqw;font-weight:600;color:#007461}
+.o-list{position:absolute;left:0;right:0;top:110.256cqw}
+.o-srow{position:relative;height:15.128cqw;margin:0 4.103cqw 0 0;padding-left:5.641cqw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D1D5DB;margin-left:0;transition:background-color 360ms ease}
+.o-sn{font-size:3.205cqw}
+.o-sd{margin-top:0.769cqw !important;font-size:2.821cqw;color:#52525B}
+.o-sr{display:flex;flex-direction:column;align-items:flex-end;gap:1.026cqw}
+.o-sr b{font-size:3.205cqw;font-weight:600}
+.o-pill{height:4.103cqw;padding:0 2.051cqw;border-radius:256.154cqw;border:1px solid #D1D5DB;font-size:2.692cqw;line-height:4.103cqw;color:#52525B}
+.o-pill.cash{border-color:#007461;color:#007461}
+.o-island{position:absolute;top:2.821cqw;left:50%;width:31.282cqw;height:8.974cqw;margin-left:-15.641cqw;border-radius:256.154cqw;background:#000000}
+.o-tap{position:absolute;left:50%;top:50%;width:10.769cqw;height:10.769cqw;margin:-5.385cqw 0 0 -5.385cqw;border-radius:256.154cqw;background:rgba(24,24,27,0.18);box-shadow:0 0 0 2px rgba(255,255,255,0.9);opacity:0;pointer-events:none}
+
+[data-step="2"] .o-bar,[data-step="3"] .o-bar,[data-step="4"] .o-bar,[data-step="5"] .o-bar,[data-step="6"] .o-bar,[data-step="7"] .o-bar,[data-step="8"] .o-bar,[data-step="9"] .o-bar,[data-step="10"] .o-bar,[data-step="11"] .o-bar{opacity:1;transform:translateY(0)}
+[data-step="2"] .o-v1,[data-step="3"] .o-v1{opacity:1}
+[data-step="4"] .o-v2,[data-step="5"] .o-v2{opacity:1}
+[data-step="6"] .o-v3,[data-step="7"] .o-v3{opacity:1}
+[data-step="8"] .o-v4,[data-step="9"] .o-v4{opacity:1}
+[data-step="10"] .o-v5,[data-step="11"] .o-v5{opacity:1}
+[data-step="12"] .o-scrim,[data-step="13"] .o-scrim,[data-step="14"] .o-scrim{opacity:.54}
+[data-step="12"] .o-cart,[data-step="13"] .o-cart{transform:translateY(0)}
+[data-step="14"] .o-done{transform:translateY(0)}
+[data-step="17"] .o-sales,[data-step="18"] .o-sales,[data-step="19"] .o-sales{opacity:1;transform:translateX(0)}
+[data-step="18"] .o-first{background-color:rgba(0,116,97,0.09)}
+[data-step="1"] .o-tap-a{animation:ojaTap 420ms ease-out forwards}
+[data-step="3"] .o-tap-b{animation:ojaTap 420ms ease-out forwards}
+[data-step="5"] .o-tap-f{animation:ojaTap 420ms ease-out forwards}
+[data-step="7"] .o-tap-f{animation:ojaTap 420ms ease-out forwards}
+[data-step="9"] .o-tap-f{animation:ojaTap 420ms ease-out forwards}
+[data-step="11"] .o-tap-bar{animation:ojaTap 420ms ease-out forwards}
+[data-step="13"] .o-tap-place{animation:ojaTap 420ms ease-out forwards}
+[data-step="16"] .o-tap-tab{animation:ojaTap 420ms ease-out forwards}
+@keyframes ojaTap{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+</style>
+
+<script>
+  const STEPS: [number, number][] = [[0, 900], [1, 420], [2, 520], [3, 420], [4, 460], [5, 420], [6, 240], [7, 420], [8, 240], [9, 420], [10, 800], [11, 420], [12, 1700], [13, 420], [14, 1500], [15, 600], [16, 420], [17, 700], [18, 1400], [19, 800], [20, 520]];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.oja-hero-phone').forEach((wrap) => {
+    const el = wrap.querySelector<HTMLElement>('[data-oja-phone]');
+    if (!el || wrap.dataset.animate !== 'true' || reduce) return;
+    let i = 0;
+    let timer: number | undefined;
+    let running = false;
+    const tick = () => {
+      const [s, ms] = STEPS[i];
+      el.dataset.step = String(s);
+      i = (i + 1) % STEPS.length;
+      timer = window.setTimeout(tick, ms);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) { running = true; i = 0; tick(); }
+      else if (!entry.isIntersecting && running) { running = false; clearTimeout(timer); }
+    }, { threshold: 0.2 });
+    io.observe(el);
+  });
+</script>

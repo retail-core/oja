@@ -1,0 +1,131 @@
+---
+import OjaSellFirst from './OjaSellFirst.astro';
+
+const steps = [
+  {
+    title: 'Search the catalogue',
+    body: 'Type a name or scan the barcode. Over 4,500 products are already in Oja, with their pack sizes.',
+  },
+  {
+    title: 'Set your price',
+    body: 'Pick the unit you sell it in and enter your selling price. That’s all Oja needs.',
+  },
+  {
+    title: 'Sell, add costs later',
+    body: 'Add cost and stock count whenever you have time. Oja updates the profit on your past sales when you do.',
+  },
+];
+---
+
+<section class="section sell-first" id="features" aria-labelledby="sell-first-title">
+  <div class="container sf-grid">
+    <div class="sf-copy">
+      <h2 id="sell-first-title" class="section-title">Start selling today, not after a stock count.</h2>
+      <p class="section-lede">
+        Most inventory apps want every product typed in before your first sale. Oja doesn’t. Your
+        shelf is probably already in our catalogue.
+      </p>
+
+      <ol class="sf-steps">
+        {
+          steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="sf-visual">
+      <OjaSellFirst width={720} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .sf-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .sf-steps {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .sf-steps li {
+    position: relative;
+    padding-left: 3.25rem;
+    counter-increment: step;
+    transition: opacity 300ms var(--ease-out);
+  }
+
+  .sf-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--text-sm);
+    color: var(--green);
+    transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out), border-color 300ms var(--ease-out);
+  }
+
+  .sf-steps h3 {
+    font-size: var(--text-lg);
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+
+  .sf-steps p {
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+  }
+
+  .sell-first:has(.oja-sf:not([data-phase='final'])) .sf-steps li {
+    opacity: 0.4;
+  }
+
+  .sell-first:has(.oja-sf[data-step='1']:not([data-phase='final'])) .sf-steps li:nth-child(1),
+  .sell-first:has(.oja-sf[data-step='2']:not([data-phase='final'])) .sf-steps li:nth-child(2),
+  .sell-first:has(.oja-sf[data-step='3']:not([data-phase='final'])) .sf-steps li:nth-child(3) {
+    opacity: 1;
+  }
+
+  .sell-first:has(.oja-sf[data-step='1']) .sf-steps li:nth-child(1)::before,
+  .sell-first:has(.oja-sf[data-step='2']) .sf-steps li:nth-child(2)::before,
+  .sell-first:has(.oja-sf[data-step='3']) .sf-steps li:nth-child(3)::before {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+  }
+
+  .sell-first:has(.oja-sf[data-phase='final']) .sf-steps li::before {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+  }
+
+  @media (max-width: 1000px) {
+    .sf-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+</style>
