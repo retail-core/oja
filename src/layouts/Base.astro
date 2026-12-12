@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title?: string;
@@ -24,6 +25,7 @@ const schema = {
 
 <!doctype html>
 <html lang="en">
+  <Analytics />
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
