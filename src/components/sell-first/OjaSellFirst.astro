@@ -1,0 +1,177 @@
+---
+import '@fontsource-variable/inter';
+
+interface Props {
+  width?: number;
+  animate?: boolean;
+  imageBase?: string;
+  class?: string;
+}
+const { width = 720, animate = true, imageBase = '/oja-sell-first/', class: className = '' } = Astro.props;
+---
+<div
+  class={`oja-sf ${className}`}
+  style={`--oja-sf-width:${width}px`}
+  role="img"
+  aria-label="Oja: search the shared catalogue, set a selling price, see profit"
+  data-step="3"
+  data-phase="final"
+  data-animate={animate ? 'true' : 'false'}
+>
+<div class="sf-stage">
+<div class="sf-card sf-card1">
+<div class="sf-search"><svg class="sf-si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sf-q"><span class="sf-c1">p</span><span class="sf-c2">e</span><span class="sf-c3">a</span><span class="sf-c4">k</span><i class="sf-caret"></i></span><svg class="sf-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+<div class="sf-skel"><div class="sf-skrow"><i class="a"></i><span><i class="b"></i><i class="c"></i></span><i class="d"></i></div><div class="sf-skrow"><i class="a"></i><span><i class="b"></i><i class="c"></i></span><i class="d"></i></div><div class="sf-skrow"><i class="a"></i><span><i class="b"></i><i class="c"></i></span><i class="d"></i></div><div class="sf-skrow"><i class="a"></i><span><i class="b"></i><i class="c"></i></span><i class="d"></i></div></div>
+<div class="sf-results">
+<div class="sf-sh"><span class="sf-logo"><svg class="sf-mark" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M56.0626 124.762C66.029 118.248 76.4343 112.314 86.8154 106.394C91.4078 103.776 95.9955 101.161 100.538 98.4984C104.243 96.3269 107.935 94.0573 111.642 91.7796C122.988 84.8083 134.469 77.7554 146.853 73.1605C169.846 64.6299 191.095 80.5532 210.069 91.5525L269.57 126.418L327.191 159.061C329.337 160.304 331.616 161.57 333.965 162.874C346.067 169.592 360.02 177.336 367.134 188.255C371.061 194.386 373.533 201.335 374.36 208.569C375.457 218.302 375.025 235.883 375.016 246.023L374.883 311.219L375.023 374.988C375.059 387.601 375.743 405.654 373.588 417.583C370.88 432.576 359.92 442.863 347.287 450.341C346.085 451.052 344.878 451.765 343.667 452.482C328.518 461.45 312.727 470.799 297.49 479.528C296.433 480.134 295.099 480.909 293.583 481.79C286.708 485.788 276.083 491.967 270.51 494.353C270.322 494.433 270.139 494.509 269.963 494.581C269.698 494.689 269.446 494.786 269.209 494.873C269.495 492.623 275.12 483.48 277.034 481.146C281.234 476.021 283.339 449.592 281.852 444.558C283.031 442.282 282.634 409.779 282.349 386.482C282.222 376.13 282.118 367.595 282.184 364.338C282.662 340.74 282.602 315.279 282.544 290.837C282.53 285.2 282.517 279.617 282.51 274.123C282.301 267.579 281.555 261.039 279.949 254.7C279.528 253.04 279.015 251.453 278.419 249.931C271.404 232.031 252.848 223.282 237 214.126C220.838 204.754 204.583 195.542 188.24 186.489C161.135 171.248 133.783 154.571 106.764 138.894C106.727 138.864 106.689 138.835 106.651 138.806C98.6222 132.579 82.5535 125.464 72.1456 124.654C70.1693 124.5 67.8405 124.776 65.5122 125.052C61.9338 125.476 58.3565 125.9 56.0626 124.762Z" fill="#E5FF54"/>
+<path d="M277.474 0.321045C299.995 -2.05613 313.042 9.20112 331.516 19.7827L395.905 57.3391L448.458 87.2527C502.429 118.402 498.296 121.122 497.987 182.205L497.645 247.064L497.967 306.238C498.09 363.131 496.981 364.048 448.806 391.874L412.52 412.829C411.63 413.249 410.753 413.677 409.877 414.111C408.806 413.148 409.528 386.931 409.528 383.738C409.245 347.101 409.219 310.464 409.457 273.827C409.515 251.885 410.367 229.651 408.871 207.791C405.77 162.538 372.844 145.947 338.453 126.344L273.337 89.1798C252.61 77.2398 232.379 64.0831 211.301 52.6402C205.418 49.4455 200.189 46.2546 193.957 43.6163C199.077 41.4977 205.612 37.3804 210.515 34.5125L235.792 19.7846C248.961 12.0129 262.301 2.94967 277.474 0.321045Z" fill="#E5FF54"/>
+<path d="M203.004 87.3513C185.869 77.0255 167.031 65.6735 146.85 73.1605C134.467 77.7549 122.988 84.8086 111.642 91.7796C107.934 94.058 104.241 96.3275 100.535 98.4995C95.993 101.161 91.4066 103.776 86.8154 106.394C76.4343 112.314 66.029 118.248 56.0626 124.762C58.3565 125.9 61.9338 125.476 65.5122 125.052C67.8405 124.776 70.1693 124.5 72.1456 124.654C82.5535 125.464 98.6222 132.579 106.651 138.806C106.644 138.717 106.637 138.629 106.629 138.542C116.986 144.551 127.391 150.707 137.813 156.873C154.581 166.793 171.391 176.738 188.106 186.137C204.449 195.189 220.702 204.401 236.864 213.773C238.606 214.779 240.38 215.78 242.168 216.789C256.758 225.022 272.266 233.773 278.419 249.931C279.015 251.453 279.528 253.04 279.949 254.7C281.555 261.039 282.301 267.579 282.51 274.123C282.517 279.617 282.53 285.2 282.544 290.837C282.602 315.279 282.662 340.74 282.184 364.338C282.118 367.595 282.222 376.13 282.349 386.482C282.634 409.779 283.031 442.282 281.852 444.558C283.339 449.592 281.234 476.021 277.034 481.146C275.12 483.48 269.495 492.623 269.209 494.873C269.446 494.786 269.698 494.689 269.963 494.581C270.139 494.509 270.322 494.433 270.51 494.353C276.083 491.967 286.708 485.788 293.583 481.79C295.098 480.909 296.431 480.134 297.487 479.529C312.725 470.8 328.517 461.451 343.667 452.482C344.877 451.766 346.082 451.052 347.283 450.342C359.916 442.863 370.876 432.575 373.584 417.583C375.361 407.743 375.207 393.736 375.079 382.053C375.052 379.572 375.026 377.196 375.02 374.987L374.879 311.218L375.012 246.023C375.014 244.012 375.032 241.708 375.052 239.231C375.133 229.219 375.236 216.373 374.357 208.57C373.53 201.336 371.056 194.386 367.129 188.255C360.016 177.337 346.066 169.592 333.965 162.874C331.615 161.569 329.335 160.303 327.188 159.06L269.567 126.417L210.065 91.5533C207.745 90.2084 205.391 88.7898 203.004 87.3513Z" fill-rule="evenodd" clip-rule="evenodd" fill="#E5FF54"/>
+<path d="M269.209 494.873C269.495 492.623 275.12 483.48 277.034 481.146C281.234 476.021 283.339 449.592 281.852 444.558C283.031 442.282 282.634 409.779 282.349 386.482C282.222 376.13 282.118 367.595 282.184 364.338C282.662 340.74 282.602 315.279 282.544 290.837C282.53 285.2 282.517 279.617 282.51 274.123C282.301 267.579 281.555 261.039 279.949 254.7C279.528 253.04 279.015 251.453 278.419 249.931C278.957 251.345 279.424 252.815 279.812 254.346C281.419 260.685 282.167 267.225 282.376 273.769C282.411 303.08 282.637 334.945 282.049 363.986C281.834 374.578 283.419 440.912 281.716 444.204L271.332 437.895C245.508 423.462 220.37 407.875 194.435 393.287C179.994 385.217 165.609 377.049 151.283 368.779C101.3 339.958 106.61 335.959 106.642 280.358L106.831 180.987C106.787 168.365 107.645 151.06 106.651 138.806C98.6222 132.579 82.5535 125.464 72.1456 124.654C70.1693 124.5 67.8405 124.776 65.5122 125.052C61.9338 125.476 58.3565 125.9 56.0626 124.762C19.8518 143.887 13.81 152.623 13.8247 194.433C13.8344 221.895 14.4996 250.489 14.4493 277.94L14.0338 340.596C14.0479 356.852 12.4114 376.355 19.9548 391.017C27.3881 405.467 43.9354 413.44 57.4831 421.268L101.373 446.329L173.176 488.716C186.594 496.511 204.585 508.459 219.877 511.419C232.365 513.842 249.934 508.412 260.062 500.269C262.385 499.205 266.859 496.305 269.207 494.874C269.444 494.788 269.697 494.689 269.963 494.581C269.698 494.689 269.446 494.786 269.209 494.873Z" fill="#E5FF54"/>
+</svg></span><span>Add from Oja</span><b>4</b></div>
+<div class="sf-list"><div class="sf-row"><span class="sf-thumb"><img src={`${imageBase}peak-full-cream-evaporated-milk-tin-150g.webp`} alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="sf-rt"><span class="sf-rn"><span>Peak Full Cream Evaporated Milk Tin</span><em>150g</em></span><span class="sf-rc">Groceries</span></span><span class="sf-plus"><svg class="sf-pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="sf-row"><span class="sf-thumb"><img src={`${imageBase}peak-full-cream-instant-milk-powder-350g.webp`} alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="sf-rt"><span class="sf-rn"><span>Peak Full Cream Instant Milk Powder</span><em>350g</em></span><span class="sf-rc">Groceries</span></span><span class="sf-plus"><svg class="sf-pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="sf-row"><span class="sf-thumb"><img src={`${imageBase}peak-full-cream-instant-milk-powder-sachet-14g.webp`} alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="sf-rt"><span class="sf-rn"><span>Peak Full Cream Instant Milk Powder Sachet</span><em>14g</em></span><span class="sf-rc">Groceries</span></span><span class="sf-plus"><svg class="sf-pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="sf-row sf-pick"><span class="sf-thumb"><img src={`${imageBase}peak-full-cream-instant-milk-powder-tin-400g.webp`} alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="sf-rt"><span class="sf-rn"><span>Peak Full Cream Instant Milk Powder Tin</span><em>400g</em></span><span class="sf-rc">Groceries</span></span><span class="sf-plus"><svg class="sf-pi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="sf-tap sf-tap-add"></span></span></div></div>
+</div>
+</div>
+<div class="sf-card sf-card2">
+<div class="sf-handle"></div>
+<div class="sf-ph"><span class="sf-pthumb"><img src={`${imageBase}peak-full-cream-instant-milk-powder-tin-400g.webp`} alt="" width="45" height="45" loading="lazy" decoding="async"></span><span class="sf-pt"><span class="sf-rn"><span>Peak Full Cream Instant Milk Powder Tin</span><em>400g</em></span><span class="sf-rc">Groceries</span></span><svg class="sf-px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+<div class="sf-per"><span>Selling per</span><b>Tin<svg class="sf-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></b></div>
+<div class="sf-field"><span>Price per tin</span><div class="sf-pstack"><b class="sf-p0">₦0</b><b class="sf-p1">₦4</b><b class="sf-p2">₦48</b><b class="sf-p3">₦480</b><b class="sf-p4">₦4,800</b></div></div>
+<p class="sf-hint">Tap <svg class="sf-hc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> to add it and sell</p>
+<div class="sf-keys"><span class="sf-key">1</span><span class="sf-key">2</span><span class="sf-key">3</span><span class="sf-key sf-k4">4<span class="sf-tap sf-tap-k4"></span></span><span class="sf-key">5</span><span class="sf-key">6</span><span class="sf-key">7</span><span class="sf-key sf-k8">8<span class="sf-tap sf-tap-k8"></span></span><span class="sf-key">9</span><span class="sf-key"><svg class="sf-ki" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 6H9l-5.5 6L9 18h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1zM12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></span><span class="sf-key sf-k0">0<span class="sf-tap sf-tap-k0"></span></span><span class="sf-key sf-ok sf-kok"><svg class="sf-ko" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sf-tap sf-tap-kok"></span></span></div>
+</div>
+<div class="sf-card sf-card3">
+<div class="sf-col"><span>Gross Profit</span><b>₦31,620</b></div>
+<div class="sf-col sf-col2"><span>Revenue</span><b>₦46,500</b></div>
+<p class="sf-miss">Profit counts 68% of sales. <strong>Add missing costs</strong></p>
+</div>
+</div>
+</div>
+
+<style is:global>
+
+.oja-sf{position:relative;width:100%;max-width:var(--oja-sf-width,720px);margin:0 auto;container-type:inline-size;container-name:ojasf;font-family:"Inter Variable",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
+.oja-sf *{box-sizing:border-box}
+.oja-sf p{margin:0}
+.sf-stage{--u:calc(100cqw / 698);position:relative;width:100%;aspect-ratio:698/936}
+.sf-card{position:absolute;width:calc(var(--u) * 390);border-radius:calc(var(--u) * 22);background:#FFFFFF;box-shadow:0 calc(var(--u) * 12) calc(var(--u) * 32) rgba(16,24,40,0.12),0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(16,24,40,0.06),0 0 0 1px rgba(229,231,235,0.9);overflow:hidden;transition:opacity 480ms ease,transform 560ms cubic-bezier(.2,.8,.2,1)}
+.sf-card1{left:calc(var(--u) * 24);top:calc(var(--u) * 24);height:calc(var(--u) * 362);background:#F3F4F6}
+.sf-card2{left:calc(var(--u) * 154);top:calc(var(--u) * 356);height:calc(var(--u) * 476);border-radius:calc(var(--u) * 30)}
+.sf-card3{left:calc(var(--u) * 284);top:calc(var(--u) * 814);height:calc(var(--u) * 98)}
+@container ojasf (max-width: 639px){
+.sf-stage{--u:calc(100cqw / 406);aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:calc(var(--u) * 8) 0 calc(var(--u) * 16)}
+.sf-card{position:relative;left:auto;top:auto}
+.sf-card2,.sf-card3{margin-top:calc(var(--u) * -14)}
+}
+.sf-search{position:absolute;left:calc(var(--u) * 8);right:calc(var(--u) * 8);top:calc(var(--u) * 10);height:calc(var(--u) * 41);border-radius:999px;background:#FFFFFF;border:1px solid #D1D5DB;display:flex;align-items:center;padding:0 calc(var(--u) * 16) 0 calc(var(--u) * 20)}
+.sf-si{width:calc(var(--u) * 17);height:calc(var(--u) * 17);color:#18181B;flex-shrink:0}
+.sf-q{margin-left:calc(var(--u) * 13);font-size:calc(var(--u) * 13.5);display:flex;align-items:center;flex:1}
+.sf-q span{display:none}
+.sf-caret{display:inline-block;width:calc(var(--u) * 1.2);height:calc(var(--u) * 16);background:#007461;margin-left:calc(var(--u) * 1);animation:sfBlink 1s steps(1) infinite}
+.sf-x{width:calc(var(--u) * 15);height:calc(var(--u) * 15);color:#18181B;opacity:0;transition:opacity 160ms ease}
+.sf-skel,.sf-results{position:absolute;left:calc(var(--u) * 8);right:calc(var(--u) * 8);top:calc(var(--u) * 66);transition:opacity 260ms ease}
+.sf-skel{top:calc(var(--u) * 68);background:#FFFFFF;border:1px solid #E5E7EB;border-radius:calc(var(--u) * 20);opacity:0}
+.sf-skrow{height:calc(var(--u) * 58);display:flex;align-items:center;padding:0 calc(var(--u) * 12) 0 calc(var(--u) * 11);gap:calc(var(--u) * 11)}
+.sf-skrow i{display:block;border-radius:calc(var(--u) * 6);background:linear-gradient(90deg,#E5E7EB,#D9DCE1,#E5E7EB);background-size:200% 100%;animation:sfShim 1.1s linear infinite}
+.sf-skrow .a{width:calc(var(--u) * 40);height:calc(var(--u) * 40);border-radius:calc(var(--u) * 8)}
+.sf-skrow span{flex:1;display:flex;flex-direction:column;gap:calc(var(--u) * 7)}
+.sf-skrow .b{width:calc(var(--u) * 150);height:calc(var(--u) * 11)}.sf-skrow .c{width:calc(var(--u) * 80);height:calc(var(--u) * 9)}.sf-skrow .d{width:calc(var(--u) * 44);height:calc(var(--u) * 11)}
+.sf-results{opacity:0}
+.sf-sh{display:flex;align-items:center;gap:calc(var(--u) * 7);padding:0 calc(var(--u) * 9) 0 calc(var(--u) * 8);height:calc(var(--u) * 16);font-size:calc(var(--u) * 11.5);color:#52525B}
+.sf-sh b{margin-left:auto;font-weight:400}
+.sf-logo{width:calc(var(--u) * 16);height:calc(var(--u) * 16);border-radius:calc(var(--u) * 4.5);background:#01493B;display:flex;align-items:center;justify-content:center}
+.sf-mark{width:calc(var(--u) * 11);height:calc(var(--u) * 11)}
+.sf-list{margin-top:calc(var(--u) * 11);background:#FFFFFF;border:1px solid #E5E7EB;border-radius:calc(var(--u) * 20);overflow:hidden}
+.sf-row{position:relative;height:calc(var(--u) * 58);display:flex;align-items:center;padding:0 0 0 calc(var(--u) * 11);transition:background-color 300ms ease}
+.sf-row+.sf-row::before{content:"";position:absolute;left:calc(var(--u) * 62);right:calc(var(--u) * 4);top:0;border-top:1px solid #E5E7EB}
+.sf-thumb,.sf-pthumb{width:calc(var(--u) * 40);height:calc(var(--u) * 40);border-radius:calc(var(--u) * 8);background:#EEF0F2;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.sf-thumb img,.sf-pthumb img{width:86%;height:86%;object-fit:contain}
+.sf-rt,.sf-pt{margin-left:calc(var(--u) * 11);min-width:0;flex:1;display:flex;flex-direction:column;gap:calc(var(--u) * 5)}
+.sf-rn{display:flex;align-items:baseline;gap:calc(var(--u) * 6);font-size:calc(var(--u) * 11);min-width:0}
+.sf-rn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sf-rn em{font-style:normal;color:#52525B;font-size:calc(var(--u) * 10.5);white-space:nowrap}
+.sf-rc{font-size:calc(var(--u) * 9.8);color:#6B7280}
+.sf-plus{position:relative;width:calc(var(--u) * 46);height:calc(var(--u) * 58);display:flex;align-items:center;justify-content:center;color:#007461;flex-shrink:0}
+.sf-pi{width:calc(var(--u) * 16);height:calc(var(--u) * 16)}
+.sf-handle{position:absolute;top:calc(var(--u) * 9);left:50%;width:calc(var(--u) * 36);height:calc(var(--u) * 4);margin-left:calc(var(--u) * -18);border-radius:calc(var(--u) * 4);background:#D1D5DB}
+.sf-ph{position:absolute;left:calc(var(--u) * 12);right:calc(var(--u) * 14);top:calc(var(--u) * 24);display:flex;align-items:center}
+.sf-pthumb{width:calc(var(--u) * 45);height:calc(var(--u) * 45);border-radius:calc(var(--u) * 10)}
+.sf-pt{margin-left:calc(var(--u) * 13);gap:calc(var(--u) * 9)}
+.sf-px{width:calc(var(--u) * 16);height:calc(var(--u) * 16);color:#18181B;margin-left:calc(var(--u) * 10);flex-shrink:0}
+.sf-per{position:absolute;left:calc(var(--u) * 16);right:calc(var(--u) * 22);top:calc(var(--u) * 96);display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u) * 12);color:#52525B}
+.sf-per b{display:flex;align-items:center;gap:calc(var(--u) * 6);font-weight:400;font-size:calc(var(--u) * 13.5);color:#007461}
+.sf-pc{width:calc(var(--u) * 13);height:calc(var(--u) * 13)}
+.sf-field{position:absolute;left:calc(var(--u) * 12);right:calc(var(--u) * 12);top:calc(var(--u) * 126);height:calc(var(--u) * 57);border-radius:calc(var(--u) * 16);background:#E7F5F1;border:1.5px solid #007461;padding:calc(var(--u) * 9) calc(var(--u) * 13)}
+.sf-field span{display:block;font-size:calc(var(--u) * 11.5);color:#52525B}
+.sf-pstack{display:grid;margin-top:calc(var(--u) * 2)}
+.sf-pstack b{grid-area:1/1;font-size:calc(var(--u) * 20);line-height:calc(var(--u) * 24);font-weight:700;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;opacity:0}
+.sf-hint{position:absolute;left:calc(var(--u) * 16);top:calc(var(--u) * 200);display:flex;align-items:center;gap:calc(var(--u) * 4);font-size:calc(var(--u) * 11.5);color:#52525B}
+.sf-hc{width:calc(var(--u) * 12);height:calc(var(--u) * 12)}
+.sf-keys{position:absolute;left:calc(var(--u) * 12);right:calc(var(--u) * 12);top:calc(var(--u) * 217);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:calc(var(--u) * 9);row-gap:calc(var(--u) * 9)}
+.sf-key{position:relative;height:calc(var(--u) * 52);border-radius:calc(var(--u) * 14);background:#E5E7EB;border:1px solid #D9DCE1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u) * 17);font-weight:500;transition:background-color 120ms ease}
+.sf-ki{width:calc(var(--u) * 17);height:calc(var(--u) * 17)}
+.sf-ok{background:#007461;border-color:#007461;color:#FFFFFF}
+.sf-ko{width:calc(var(--u) * 22);height:calc(var(--u) * 22)}
+.sf-col{position:absolute;left:calc(var(--u) * 17);top:calc(var(--u) * 17);display:flex;flex-direction:column;gap:calc(var(--u) * 4)}
+.sf-col2{left:calc(var(--u) * 196)}
+.sf-col span{font-size:calc(var(--u) * 11);color:#52525B}
+.sf-col b{font-size:calc(var(--u) * 20.5);font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.sf-miss{position:absolute;left:calc(var(--u) * 17);top:calc(var(--u) * 70);font-size:calc(var(--u) * 10.5);color:#52525B}
+.sf-miss strong{color:#B45309;font-weight:600}
+.sf-tap{position:absolute;left:50%;top:50%;width:calc(var(--u) * 34);height:calc(var(--u) * 34);margin:calc(var(--u) * -17) 0 0 calc(var(--u) * -17);border-radius:999px;background:rgba(24,24,27,0.16);box-shadow:0 0 0 2px rgba(255,255,255,0.9);opacity:0;pointer-events:none}
+@keyframes sfBlink{50%{opacity:0}}
+@keyframes sfShim{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@keyframes sfTap{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+.oja-sf[data-phase="0"] .sf-card{opacity:0;transform:translateY(calc(var(--u) * 18)) scale(0.985)}
+.oja-sf[data-phase="0"] .sf-card2,.oja-sf[data-phase="1"] .sf-card2,.oja-sf[data-phase="2"] .sf-card2,.oja-sf[data-phase="3"] .sf-card2,.oja-sf[data-phase="4"] .sf-card2,.oja-sf[data-phase="5"] .sf-card2,.oja-sf[data-phase="6"] .sf-card2,.oja-sf[data-phase="7"] .sf-card2,.oja-sf[data-phase="8"] .sf-card2{opacity:0;transform:translateY(calc(var(--u) * 18)) scale(0.985)}
+.oja-sf[data-phase="0"] .sf-card3,.oja-sf[data-phase="1"] .sf-card3,.oja-sf[data-phase="2"] .sf-card3,.oja-sf[data-phase="3"] .sf-card3,.oja-sf[data-phase="4"] .sf-card3,.oja-sf[data-phase="5"] .sf-card3,.oja-sf[data-phase="6"] .sf-card3,.oja-sf[data-phase="7"] .sf-card3,.oja-sf[data-phase="8"] .sf-card3,.oja-sf[data-phase="9"] .sf-card3,.oja-sf[data-phase="10"] .sf-card3,.oja-sf[data-phase="11"] .sf-card3,.oja-sf[data-phase="12"] .sf-card3,.oja-sf[data-phase="13"] .sf-card3,.oja-sf[data-phase="14"] .sf-card3{opacity:0;transform:translateY(calc(var(--u) * 18)) scale(0.985)}
+.oja-sf[data-phase="2"] .sf-c1,.oja-sf[data-phase="3"] .sf-c1,.oja-sf[data-phase="4"] .sf-c1,.oja-sf[data-phase="5"] .sf-c1,.oja-sf[data-phase="6"] .sf-c1,.oja-sf[data-phase="7"] .sf-c1,.oja-sf[data-phase="8"] .sf-c1,.oja-sf[data-phase="9"] .sf-c1,.oja-sf[data-phase="10"] .sf-c1,.oja-sf[data-phase="11"] .sf-c1,.oja-sf[data-phase="12"] .sf-c1,.oja-sf[data-phase="13"] .sf-c1,.oja-sf[data-phase="14"] .sf-c1,.oja-sf[data-phase="15"] .sf-c1,.oja-sf[data-phase="final"] .sf-c1{display:inline}
+.oja-sf[data-phase="3"] .sf-c2,.oja-sf[data-phase="4"] .sf-c2,.oja-sf[data-phase="5"] .sf-c2,.oja-sf[data-phase="6"] .sf-c2,.oja-sf[data-phase="7"] .sf-c2,.oja-sf[data-phase="8"] .sf-c2,.oja-sf[data-phase="9"] .sf-c2,.oja-sf[data-phase="10"] .sf-c2,.oja-sf[data-phase="11"] .sf-c2,.oja-sf[data-phase="12"] .sf-c2,.oja-sf[data-phase="13"] .sf-c2,.oja-sf[data-phase="14"] .sf-c2,.oja-sf[data-phase="15"] .sf-c2,.oja-sf[data-phase="final"] .sf-c2{display:inline}
+.oja-sf[data-phase="4"] .sf-c3,.oja-sf[data-phase="5"] .sf-c3,.oja-sf[data-phase="6"] .sf-c3,.oja-sf[data-phase="7"] .sf-c3,.oja-sf[data-phase="8"] .sf-c3,.oja-sf[data-phase="9"] .sf-c3,.oja-sf[data-phase="10"] .sf-c3,.oja-sf[data-phase="11"] .sf-c3,.oja-sf[data-phase="12"] .sf-c3,.oja-sf[data-phase="13"] .sf-c3,.oja-sf[data-phase="14"] .sf-c3,.oja-sf[data-phase="15"] .sf-c3,.oja-sf[data-phase="final"] .sf-c3{display:inline}
+.oja-sf[data-phase="5"] .sf-c4,.oja-sf[data-phase="6"] .sf-c4,.oja-sf[data-phase="7"] .sf-c4,.oja-sf[data-phase="8"] .sf-c4,.oja-sf[data-phase="9"] .sf-c4,.oja-sf[data-phase="10"] .sf-c4,.oja-sf[data-phase="11"] .sf-c4,.oja-sf[data-phase="12"] .sf-c4,.oja-sf[data-phase="13"] .sf-c4,.oja-sf[data-phase="14"] .sf-c4,.oja-sf[data-phase="15"] .sf-c4,.oja-sf[data-phase="final"] .sf-c4{display:inline}
+.oja-sf[data-phase="2"] .sf-x,.oja-sf[data-phase="3"] .sf-x,.oja-sf[data-phase="4"] .sf-x,.oja-sf[data-phase="5"] .sf-x,.oja-sf[data-phase="6"] .sf-x,.oja-sf[data-phase="7"] .sf-x,.oja-sf[data-phase="8"] .sf-x,.oja-sf[data-phase="9"] .sf-x,.oja-sf[data-phase="10"] .sf-x,.oja-sf[data-phase="11"] .sf-x,.oja-sf[data-phase="12"] .sf-x,.oja-sf[data-phase="13"] .sf-x,.oja-sf[data-phase="14"] .sf-x,.oja-sf[data-phase="15"] .sf-x,.oja-sf[data-phase="final"] .sf-x{opacity:1}
+.oja-sf[data-phase="8"] .sf-caret,.oja-sf[data-phase="9"] .sf-caret,.oja-sf[data-phase="10"] .sf-caret,.oja-sf[data-phase="11"] .sf-caret,.oja-sf[data-phase="12"] .sf-caret,.oja-sf[data-phase="13"] .sf-caret,.oja-sf[data-phase="14"] .sf-caret,.oja-sf[data-phase="15"] .sf-caret,.oja-sf[data-phase="final"] .sf-caret{display:none}
+.oja-sf[data-phase="6"] .sf-skel{opacity:1}
+.oja-sf[data-phase="7"] .sf-results,.oja-sf[data-phase="8"] .sf-results,.oja-sf[data-phase="9"] .sf-results,.oja-sf[data-phase="10"] .sf-results,.oja-sf[data-phase="11"] .sf-results,.oja-sf[data-phase="12"] .sf-results,.oja-sf[data-phase="13"] .sf-results,.oja-sf[data-phase="14"] .sf-results,.oja-sf[data-phase="15"] .sf-results,.oja-sf[data-phase="final"] .sf-results{opacity:1}
+.oja-sf[data-phase="8"] .sf-pick,.oja-sf[data-phase="9"] .sf-pick,.oja-sf[data-phase="10"] .sf-pick,.oja-sf[data-phase="11"] .sf-pick,.oja-sf[data-phase="12"] .sf-pick,.oja-sf[data-phase="13"] .sf-pick,.oja-sf[data-phase="14"] .sf-pick,.oja-sf[data-phase="15"] .sf-pick,.oja-sf[data-phase="final"] .sf-pick{background-color:#E1F2EE}
+.oja-sf[data-phase="0"] .sf-p0,.oja-sf[data-phase="1"] .sf-p0,.oja-sf[data-phase="2"] .sf-p0,.oja-sf[data-phase="3"] .sf-p0,.oja-sf[data-phase="4"] .sf-p0,.oja-sf[data-phase="5"] .sf-p0,.oja-sf[data-phase="6"] .sf-p0,.oja-sf[data-phase="7"] .sf-p0,.oja-sf[data-phase="8"] .sf-p0,.oja-sf[data-phase="9"] .sf-p0{opacity:1}
+.oja-sf[data-phase="10"] .sf-p1{opacity:1}
+.oja-sf[data-phase="11"] .sf-p2{opacity:1}
+.oja-sf[data-phase="12"] .sf-p3{opacity:1}
+.oja-sf[data-phase="13"] .sf-p4,.oja-sf[data-phase="14"] .sf-p4,.oja-sf[data-phase="15"] .sf-p4,.oja-sf[data-phase="final"] .sf-p4{opacity:1}
+.oja-sf[data-phase="8"] .sf-tap-add{animation:sfTap 420ms ease-out forwards}
+.oja-sf[data-phase="10"] .sf-tap-k4{animation:sfTap 420ms ease-out forwards}
+.oja-sf[data-phase="11"] .sf-tap-k8{animation:sfTap 420ms ease-out forwards}
+.oja-sf[data-phase="12"] .sf-tap-k0{animation:sfTap 420ms ease-out forwards}
+.oja-sf[data-phase="13"] .sf-tap-k0{animation:sfTap 420ms ease-out forwards}
+.oja-sf[data-phase="14"] .sf-tap-kok{animation:sfTap 420ms ease-out forwards}
+.oja-sf[data-phase="10"] .sf-k4{background-color:#D1D5DB}
+.oja-sf[data-phase="11"] .sf-k8{background-color:#D1D5DB}
+.oja-sf[data-phase="12"] .sf-k0{background-color:#D1D5DB}
+.oja-sf[data-phase="13"] .sf-k0{background-color:#D1D5DB}
+</style>
+
+<script>
+  const PHASES: [number, number][] = [[1, 520], [2, 140], [3, 140], [4, 140], [5, 260], [6, 620], [7, 640], [8, 760], [9, 700], [10, 320], [11, 320], [12, 320], [13, 420], [14, 520], [15, 0]];
+  const stepOf = (p: number) => (p <= 8 ? 1 : p <= 14 ? 2 : 3);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.oja-sf').forEach((el) => {
+    if (el.dataset.animate !== 'true' || reduce || el.dataset.ready) return;
+    el.dataset.ready = 'true';
+    el.dataset.phase = '0';
+    el.dataset.step = '1';
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      let at = 200;
+      PHASES.forEach(([p, ms]) => {
+        window.setTimeout(() => {
+          el.dataset.phase = p === 15 ? 'final' : String(p);
+          el.dataset.step = String(stepOf(p));
+        }, at);
+        at += ms;
+      });
+    }, { threshold: 0.35 });
+    io.observe(el);
+  });
+</script>
