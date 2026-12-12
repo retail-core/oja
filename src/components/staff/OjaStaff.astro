@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/inter';
+
+interface Props {
+  width?: number;
+  class?: string;
+}
+const { width = 900, class: className = '' } = Astro.props;
+---
+<div
+  class={`oja-staff ${className}`}
+  style={`--oja-staff-width:${width}px`}
+  role="img"
+  aria-label="Oja staff access for Praise-Di Grocery Store: Bisi Adeleke, cashier, has custom access with two permissions on, add and edit products and create and cancel invoices; Tunde Okafor has full access; Ngozi Eze is invited with sales only"
+>
+<div class="s-stage">
+<div class="s-col s-c1"><div class="s-panel s-staff">
+<p class="s-lab">Praise-Di Grocery Store</p>
+<div class="s-list"><div class="s-row s-sel"><span class="s-av">B</span><div class="s-who"><p>Bisi Adeleke</p><small>Cashier · 2 permissions</small></div><span class="s-pill s-act">Active</span></div><div class="s-row"><span class="s-av">T</span><div class="s-who"><p>Tunde Okafor</p><small>Store keeper · Full access</small></div><span class="s-pill s-act">Active</span></div><div class="s-row"><span class="s-av">N</span><div class="s-who"><p>Ngozi Eze</p><small>Cashier · Sales only</small></div><span class="s-pill">Invited</span></div></div>
+<div class="s-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add staff</div>
+</div></div>
+<div class="s-col s-c2"><div class="s-panel s-access">
+<div class="s-head"><span class="s-av">B</span><div class="s-who"><p>Bisi Adeleke</p><small>Cashier</small></div></div>
+<p class="s-title">Access</p>
+<div class="s-seg"><span>Sales only</span><span>Full access</span><span class="on">Custom</span></div>
+<p class="s-note">Always included: sell, view stock and share receipts.</p>
+<div class="s-list s-perms"><div class="s-prow"><div><p>Give discounts</p><small>At checkout</small></div><span class="s-tog"><i></i></span></div><div class="s-prow"><div><p>Sell on credit</p><small>Customer pays later</small></div><span class="s-tog"><i></i></span></div><div class="s-prow"><div><p>Add and edit products</p><small>Create, restock and deactivate</small></div><span class="s-tog on"><i></i></span></div><div class="s-prow"><div><p>Record stock loss</p><small>Damaged, expired or missing</small></div><span class="s-tog"><i></i></span></div><div class="s-prow"><div><p>Create and cancel invoices</p><small>Send bills to customers</small></div><span class="s-tog on"><i></i></span></div></div>
+</div></div>
+</div>
+</div>
+
+<style is:global>
+
+.oja-staff{position:relative;width:100%;max-width:var(--oja-staff-width,900px);margin:0 auto;container-type:inline-size;container-name:ojastaff;font-family:"Inter Variable",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#18181B;-webkit-font-smoothing:antialiased}
+.oja-staff *{box-sizing:border-box}
+.oja-staff p{margin:0}
+.s-stage{position:relative;width:100%;aspect-ratio:900/770}
+.s-col{position:absolute;container-type:inline-size}
+.s-c1{left:1%;top:2cqw;width:44%;z-index:1}
+.s-c2{left:42.5%;top:8cqw;width:53%;z-index:2}
+@container ojastaff (max-width: 639px){
+.s-stage{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:5cqw;padding:2cqw 0 4cqw}
+.s-col{position:relative;left:auto;top:auto;width:94%}
+}
+.s-panel{--c:calc(100cqw / 360);background:#F3F4F6;border:1px solid #E5E7EB;border-radius:calc(var(--c) * 24);padding:calc(var(--c) * 16) calc(var(--c) * 12) calc(var(--c) * 14);box-shadow:0 1px 2px rgba(16,24,40,0.04),0 calc(var(--c) * 6) calc(var(--c) * 14) rgba(16,24,40,0.05),0 calc(var(--c) * 22) calc(var(--c) * 44) rgba(16,24,40,0.08)}
+.s-c2 .s-panel{box-shadow:0 1px 2px rgba(16,24,40,0.05),0 calc(var(--c) * 8) calc(var(--c) * 18) rgba(16,24,40,0.07),0 calc(var(--c) * 30) calc(var(--c) * 60) rgba(16,24,40,0.12)}
+.s-lab{font-size:calc(var(--c) * 10.5);color:#52525B;padding:0 calc(var(--c) * 4)}
+.s-list{margin-top:calc(var(--c) * 9);background:#FFFFFF;border:1px solid #E5E7EB;border-radius:calc(var(--c) * 20);overflow:hidden}
+.s-row{display:flex;align-items:center;gap:calc(var(--c) * 12);height:calc(var(--c) * 64);padding:0 calc(var(--c) * 14)}
+.s-row+.s-row,.s-prow+.s-prow{border-top:1px solid #E5E7EB}
+.s-sel{background:#F1F8F6}
+.s-av{width:calc(var(--c) * 37);height:calc(var(--c) * 37);border-radius:999px;background:#E5E7EB;color:#52525B;display:flex;align-items:center;justify-content:center;font-size:calc(var(--c) * 11);flex-shrink:0}
+.s-who{flex:1;min-width:0}
+.s-who p{font-size:calc(var(--c) * 12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-who small{display:block;margin-top:calc(var(--c) * 2);font-size:calc(var(--c) * 10);color:#52525B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-pill{height:calc(var(--c) * 13.5);padding:0 calc(var(--c) * 7);border-radius:999px;background:#E5E7EB;color:#52525B;font-size:calc(var(--c) * 8.8);font-weight:500;display:flex;align-items:center;flex-shrink:0}
+.s-pill.s-act{background:#E1F2EE;color:#007461}
+.s-add{margin-top:calc(var(--c) * 12);height:calc(var(--c) * 38);border-radius:calc(var(--c) * 14);background:#E5E7EB;color:#18181B;display:flex;align-items:center;justify-content:center;gap:calc(var(--c) * 6);font-size:calc(var(--c) * 11.5);font-weight:600}
+.s-add svg{width:calc(var(--c) * 13);height:calc(var(--c) * 13)}
+.s-access{padding:calc(var(--c) * 16) calc(var(--c) * 12) calc(var(--c) * 14)}
+.s-head{display:flex;align-items:center;gap:calc(var(--c) * 11);padding:0 calc(var(--c) * 4)}
+.s-head .s-who p{font-weight:600}
+.s-title{margin-top:calc(var(--c) * 16) !important;padding:0 calc(var(--c) * 4);font-size:calc(var(--c) * 15);font-weight:600;letter-spacing:-0.01em}
+.s-seg{margin-top:calc(var(--c) * 10);height:calc(var(--c) * 33);border-radius:999px;background:#E5E7EB;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:calc(var(--c) * 1.5);align-items:center}
+.s-seg span{height:100%;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:calc(var(--c) * 10.5);color:#52525B}
+.s-seg span.on{background:#FFFFFF;color:#18181B;box-shadow:0 1px 3px rgba(16,24,40,0.12)}
+.s-note{margin-top:calc(var(--c) * 10) !important;padding:0 calc(var(--c) * 8);font-size:calc(var(--c) * 9.6);color:#52525B}
+.s-perms{margin-top:calc(var(--c) * 12)}
+.s-prow{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--c) * 12);height:calc(var(--c) * 66);padding:0 calc(var(--c) * 16)}
+.s-prow p{font-size:calc(var(--c) * 11.5)}
+.s-prow small{display:block;margin-top:calc(var(--c) * 3);font-size:calc(var(--c) * 9.6);color:#52525B}
+.s-tog{position:relative;width:calc(var(--c) * 37);height:calc(var(--c) * 22);border-radius:999px;background:#D1D5DB;flex-shrink:0}
+.s-tog i{position:absolute;left:calc(var(--c) * 4);top:calc(var(--c) * 5);width:calc(var(--c) * 12);height:calc(var(--c) * 12);border-radius:999px;background:#FFFFFF}
+.s-tog.on{background:#007461}
+.s-tog.on i{left:auto;right:calc(var(--c) * 3);top:calc(var(--c) * 3);width:calc(var(--c) * 16);height:calc(var(--c) * 16)}
+
+</style>
