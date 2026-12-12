@@ -13,8 +13,7 @@ export const faq = [
   },
   {
     q: 'Can my staff see my profit?',
-    a: 'Only if you let them. You choose what each staff member can do: make sales, give discounts, change stock, record expenses or see cost and profit.',
-  },
+    a: 'Only if you let them. Staff can always sell, check stock and share receipts. Everything else, like discounts, credit sales, adding products and recording stock loss, you switch on per person.',  },
   {
     q: 'Which receipt printers does Oja work with?',
     a: 'Oja prints to Bluetooth thermal receipt printers. Message us on WhatsApp before you buy one and we’ll confirm it works.',
