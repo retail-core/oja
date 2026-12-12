@@ -25,7 +25,6 @@ const schema = {
 
 <!doctype html>
 <html lang="en">
-  <Analytics />
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,6 +50,7 @@ const schema = {
     <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Analytics />
   </head>
   <body>
     <slot />
