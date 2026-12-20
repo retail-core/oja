@@ -9,7 +9,7 @@ export const site = {
     playStore: 'https://play.google.com/store/apps/details?id=com.lynx.jarabiz',
     appStore: 'https://apps.apple.com/ng/app/oja-stock-sales-profit/id6819457739',
     whatsapp: 'https://wa.me/2349136754333',
-    email: 'llcvatex@gmail.com',
+    email: 'support@getoja.ng',
     x: 'https://x.com/getOja_ng',
     instagram: 'https://www.instagram.com/getoja.ng/',
     facebook: 'https://web.facebook.com/getOja.ng/',
