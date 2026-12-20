@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://getoja.netlify.app',
+  site: 'https://getoja.ng',
   trailingSlash: 'never',
   build: { format: 'file' },
 });
