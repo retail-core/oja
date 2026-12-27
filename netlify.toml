@@ -32,3 +32,19 @@
   from = "/index.html"
   to = "/"
   status = 301
+
+
+[[redirects]]
+  from = "/fb"
+  to = "/?utm_source=facebook&utm_medium=organic&utm_campaign=catalogue"
+  status = 302
+
+[[redirects]]
+  from = "/ig"
+  to = "/?utm_source=instagram&utm_medium=organic&utm_campaign=catalogue"
+  status = 302
+
+[[redirects]]
+  from = "/shop"
+  to = "/?utm_source=facebook&utm_medium=group&utm_campaign=catalogue"
+  status = 302
