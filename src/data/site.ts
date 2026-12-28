@@ -11,7 +11,7 @@ export const site = {
     whatsapp: 'https://wa.me/2349136754333',
     email: 'support@getoja.ng',
     x: 'https://x.com/getOja_ng',
-    instagram: 'https://www.instagram.com/getoja.ng/',
+    instagram: 'https://www.instagram.com/getoja_ng/',
     facebook: 'https://web.facebook.com/getOja.ng/',
   },
 
@@ -23,5 +23,6 @@ export const site = {
   ],
 
   pricingVisible: false,
-  company: 'Lynx Inc',
+  company: 'Lynx Limited',
+  rcNumber: '8834651',
 } as const;
