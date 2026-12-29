@@ -15,7 +15,11 @@ const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Ast
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: site.name,
+  name: 'Oja: Stock, Sales & Profit',
+  alternateName: 'getoja.ng',
+  url: 'https://getoja.ng',
+  sameAs: [site.links.playStore, site.links.appStore, site.links.instagram, site.links.facebook, site.links.x],
+  publisher: { '@type': 'Organization', name: site.company },
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Android, iOS',
   description,
