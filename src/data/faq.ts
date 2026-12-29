@@ -1,7 +1,7 @@
 export const faq = [
   {
     q: 'Do I have to add all my products before I can sell?',
-    a: 'No. Over 4,500 products are already in the Oja catalogue. Search for an item, set your selling price and sell. Add cost and stock count later, when you have time.',
+    a: 'No. Many everyday Nigerian products are already in the Oja catalogue. Search for an item, set your selling price and sell. Add cost and stock count later, when you have time.',
   },
   {
     q: 'What if a product isn’t in the catalogue?',

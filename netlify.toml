@@ -29,6 +29,12 @@
     Cache-Control = "public, max-age=604800"
 
 [[redirects]]
+  from = "https://getoja.netlify.app/*"
+  to = "https://getoja.ng/:splat"
+  status = 301
+  force = true
+  
+[[redirects]]
   from = "/index.html"
   to = "/"
   status = 301
